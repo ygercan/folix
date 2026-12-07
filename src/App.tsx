@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { TabBar, TabType } from './components/TabBar';
 import { FileDropZone } from './components/FileDropZone';
@@ -11,6 +11,8 @@ import { ConvertView } from './components/ConvertView';
 import { WatermarkView } from './components/WatermarkView';
 import { PasswordAlertModal } from './components/PasswordAlertModal';
 import { AboutModal } from './components/AboutModal';
+import { UpdateModal } from './components/UpdateModal';
+import { UpdateCheckResult } from './types/electron';
 import { PageItem, extractPdfPages, checkIfEncrypted } from './lib/pdfCore';
 import { useToast } from './components/Toast';
 
@@ -27,6 +29,63 @@ export default function App() {
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [lockedFileName, setLockedFileName] = useState<string | undefined>();
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isPortable, setIsPortable] = useState(false);
+  const [updateModalOpen, setUpdateModalOpen] = useState(false);
+  const [updateModalMode, setUpdateModalMode] = useState<'update' | 'install-prompt'>('update');
+  const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [isCheckingUpdates, setIsCheckingUpdates] = useState(false);
+
+  useEffect(() => {
+    if (!window.electronAPI?.isElectron) return;
+
+    window.electronAPI
+      .getRuntimeInfo()
+      .then((info) => {
+        setIsPortable(info.isPortable);
+      })
+      .catch(() => {});
+
+    const unsubPrompt = window.electronAPI.onPromptInstallOnClose(() => {
+      setUpdateModalMode('install-prompt');
+      setUpdateModalOpen(true);
+    });
+
+    return () => {
+      unsubPrompt();
+    };
+  }, []);
+
+  const handleCheckUpdates = async () => {
+    if (!window.electronAPI?.isElectron) {
+      toast.info(
+        'Masaüstü Uygulaması Gerekli',
+        'Sürüm kontrolü masaüstü (Electron) uygulamasında çalışır.'
+      );
+      return;
+    }
+
+    setIsCheckingUpdates(true);
+    try {
+      const res = await window.electronAPI.checkForUpdates();
+      setUpdateInfo(res);
+
+      if (res.status === 'update-available') {
+        setIsAboutOpen(false);
+        setUpdateModalMode('update');
+        setUpdateModalOpen(true);
+      } else if (res.status === 'up-to-date') {
+        toast.success('Folix Güncel', `En güncel sürümü (v${res.currentVersion}) kullanıyorsunuz.`);
+      } else if (res.status === 'offline') {
+        toast.warning('Çevrimdışı', res.message || 'İnternet bağlantısı bulunamadı.');
+      } else {
+        toast.info('Güncelleme Kontrolü', res.message || 'Yeni sürüm bulunamadı.');
+      }
+    } catch (err: any) {
+      toast.error('Kontrol Hatası', err?.message || 'Güncelleme kontrolü yapılamadı.');
+    } finally {
+      setIsCheckingUpdates(false);
+    }
+  };
 
   const handlePdfLoaded = async (files: { name: string; data: Uint8Array }[]) => {
     if (files.length === 0) return;
@@ -77,13 +136,33 @@ export default function App() {
       />
 
       {/* About Modal */}
-      <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
+      <AboutModal
+        isOpen={isAboutOpen}
+        onClose={() => setIsAboutOpen(false)}
+        onCheckUpdates={handleCheckUpdates}
+        isCheckingUpdates={isCheckingUpdates}
+      />
+
+      {/* Update / Portable Install Prompt Modal */}
+      <UpdateModal
+        isOpen={updateModalOpen}
+        mode={updateModalMode}
+        isPortable={isPortable}
+        updateInfo={updateInfo}
+        onClose={() => setUpdateModalOpen(false)}
+        onSetUpdateInfo={setUpdateInfo}
+      />
 
       {/* Top Navbar */}
       <Navbar
         currentFileName={currentFile?.name}
         onReset={handleResetCurrentFile}
         onOpenAbout={() => setIsAboutOpen(true)}
+        hasUpdate={updateInfo?.status === 'update-available'}
+        onOpenUpdate={() => {
+          setUpdateModalMode('update');
+          setUpdateModalOpen(true);
+        }}
       />
 
       {/* Module Tabs Navigation */}

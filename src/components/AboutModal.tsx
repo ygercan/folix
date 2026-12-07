@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
-import { X, ShieldCheck, Mail, Code2, Calendar, User, Layers } from 'lucide-react';
+import { X, ShieldCheck, Mail, Code2, Calendar, User, Layers, RefreshCw } from 'lucide-react';
 
 interface AboutModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onCheckUpdates?: () => void;
+  isCheckingUpdates?: boolean;
 }
 
 const MODULES = [
@@ -16,7 +18,12 @@ const MODULES = [
   'Filigran & Kaşe',
 ];
 
-export function AboutModal({ isOpen, onClose }: AboutModalProps) {
+export function AboutModal({
+  isOpen,
+  onClose,
+  onCheckUpdates,
+  isCheckingUpdates,
+}: AboutModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -146,15 +153,28 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-zinc-800 bg-zinc-950/40 flex items-center justify-between">
+        <div className="px-5 py-3 border-t border-zinc-800 bg-zinc-950/40 flex items-center justify-between gap-2">
           <span className="text-[11px] text-zinc-500">© 2026 Yusuf Gökhan Ercan</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
-          >
-            Kapat
-          </button>
+          <div className="flex items-center gap-2">
+            {onCheckUpdates && (
+              <button
+                type="button"
+                onClick={onCheckUpdates}
+                disabled={isCheckingUpdates}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600/15 hover:bg-orange-600/25 border border-orange-500/30 text-xs font-medium text-orange-300 disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isCheckingUpdates ? 'animate-spin' : ''}`} />
+                <span>{isCheckingUpdates ? 'Kontrol Ediliyor...' : 'Güncellemeleri Kontrol Et'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
+            >
+              Kapat
+            </button>
+          </div>
         </div>
       </div>
     </div>

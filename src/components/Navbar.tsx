@@ -1,12 +1,20 @@
-import { ShieldCheck, RefreshCw, Info } from 'lucide-react';
+import { ShieldCheck, RefreshCw, Info, Download } from 'lucide-react';
 
 interface NavbarProps {
   currentFileName?: string;
   onReset?: () => void;
   onOpenAbout?: () => void;
+  hasUpdate?: boolean;
+  onOpenUpdate?: () => void;
 }
 
-export function Navbar({ currentFileName, onReset, onOpenAbout }: NavbarProps) {
+export function Navbar({
+  currentFileName,
+  onReset,
+  onOpenAbout,
+  hasUpdate,
+  onOpenUpdate,
+}: NavbarProps) {
   return (
     <header className="h-14 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md px-6 flex items-center justify-between z-30 select-none">
       <div className="flex items-center gap-3">
@@ -40,6 +48,18 @@ export function Navbar({ currentFileName, onReset, onOpenAbout }: NavbarProps) {
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
           <span>%100 Çevrimdışı & Güvenli</span>
         </div>
+
+        {hasUpdate && onOpenUpdate && (
+          <button
+            type="button"
+            onClick={onOpenUpdate}
+            title="Yeni güncelleme mevcut"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-600/20 hover:bg-orange-600/30 border border-orange-500/40 text-[11px] font-semibold text-orange-300 transition-colors cursor-pointer"
+          >
+            <Download className="w-3 h-3" />
+            <span>Yeni Sürüm</span>
+          </button>
+        )}
 
         {onOpenAbout && (
           <button

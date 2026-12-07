@@ -1,6 +1,8 @@
 import { app, BrowserWindow, ipcMain, dialog, shell } from 'electron';
 import path from 'path';
 import fs from 'fs/promises';
+import fsSync from 'fs';
+import { createWriteStream } from 'fs';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,6 +11,51 @@ const __dirname = path.dirname(__filename);
 let mainWindow: BrowserWindow | null = null;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
+const isPortable = Boolean(process.env.PORTABLE_EXECUTABLE_DIR);
+let allowQuit = false;
+
+const GITHUB_REPO = 'ygercan/folix';
+const GITHUB_RELEASES_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
+const GITHUB_DOWNLOAD_PREFIX = `https://github.com/${GITHUB_REPO}/releases/download/`;
+
+interface FolixPrefs {
+  dismissInstallPrompt?: boolean;
+}
+
+function getPrefsPath(): string {
+  return path.join(app.getPath('userData'), 'folix-prefs.json');
+}
+
+function readPrefsSync(): FolixPrefs {
+  try {
+    const raw = fsSync.readFileSync(getPrefsPath(), 'utf-8');
+    return JSON.parse(raw) as FolixPrefs;
+  } catch {
+    return {};
+  }
+}
+
+async function writePrefs(prefs: FolixPrefs): Promise<void> {
+  try {
+    await fs.mkdir(app.getPath('userData'), { recursive: true });
+    await fs.writeFile(getPrefsPath(), JSON.stringify(prefs, null, 2), 'utf-8');
+  } catch (err) {
+    console.error('Tercihler kaydedilemedi:', err);
+  }
+}
+
+function compareSemver(a: string, b: string): number {
+  const pa = a.replace(/^v/i, '').split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = b.replace(/^v/i, '').split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const va = pa[i] ?? 0;
+    const vb = pb[i] ?? 0;
+    if (va > vb) return 1;
+    if (va < vb) return -1;
+  }
+  return 0;
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -45,6 +92,23 @@ function createWindow() {
   } else {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
   }
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('https://github.com/ygercan/')) {
+      void shell.openExternal(url);
+    }
+    return { action: 'deny' };
+  });
+
+  mainWindow.on('close', (e) => {
+    if (isPortable && !allowQuit) {
+      const prefs = readPrefsSync();
+      if (!prefs.dismissInstallPrompt) {
+        e.preventDefault();
+        mainWindow?.webContents.send('app:prompt-install-on-close');
+      }
+    }
+  });
 
   mainWindow.on('closed', () => {
     mainWindow = null;
@@ -169,6 +233,197 @@ ipcMain.handle('shell:showInFolder', async (_, filePath: string) => {
 ipcMain.handle('shell:openFile', async (_, filePath: string) => {
   if (!filePath) return false;
   await shell.openPath(filePath);
+  return true;
+});
+
+ipcMain.handle('app:getRuntimeInfo', () => {
+  const prefs = readPrefsSync();
+  return {
+    version: app.getVersion(),
+    isPortable,
+    portableDir: process.env.PORTABLE_EXECUTABLE_DIR || null,
+    dismissInstallPrompt: Boolean(prefs.dismissInstallPrompt),
+  };
+});
+
+ipcMain.handle('app:setDismissInstallPrompt', async (_, dismiss: boolean) => {
+  const current = readPrefsSync();
+  await writePrefs({ ...current, dismissInstallPrompt: Boolean(dismiss) });
+  return true;
+});
+
+ipcMain.handle('app:confirmQuit', () => {
+  allowQuit = true;
+  mainWindow?.close();
+  return true;
+});
+
+ipcMain.handle('updater:check', async () => {
+  const currentVersion = app.getVersion();
+  try {
+    const res = await fetch(GITHUB_RELEASES_API, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'Folix-Desktop',
+      },
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (res.status === 404) {
+      return {
+        status: 'no-release',
+        currentVersion,
+        message: 'Yayınlanmış herkese açık sürüm bulunamadı (repo özel/private olabilir).',
+      };
+    }
+
+    if (!res.ok) {
+      return {
+        status: 'error',
+        currentVersion,
+        message: `GitHub API yanıt hatası: HTTP ${res.status}`,
+      };
+    }
+
+    const release = (await res.json()) as {
+      tag_name?: string;
+      html_url?: string;
+      body?: string;
+      assets?: { name: string; browser_download_url: string; size: number }[];
+    };
+
+    const latestVersion = (release.tag_name || '').replace(/^v/i, '').trim();
+    if (!latestVersion) {
+      return {
+        status: 'no-release',
+        currentVersion,
+        message: 'Geçerli bir sürüm etiketi bulunamadı.',
+      };
+    }
+
+    const assets = Array.isArray(release.assets) ? release.assets : [];
+    const exeAssets = assets.filter((a) => a.name.toLowerCase().endsWith('.exe'));
+    const portableRaw = exeAssets.find((a) => /portable/i.test(a.name));
+    const setupRaw = exeAssets.find((a) => /setup/i.test(a.name));
+
+    const toAssetInfo = (a?: { name: string; browser_download_url: string; size: number }) =>
+      a ? { name: a.name, url: a.browser_download_url, size: a.size } : undefined;
+
+    if (compareSemver(latestVersion, currentVersion) > 0) {
+      return {
+        status: 'update-available',
+        currentVersion,
+        latestVersion,
+        releaseUrl: release.html_url || `https://github.com/${GITHUB_REPO}/releases`,
+        releaseNotes: release.body || '',
+        portableAsset: toAssetInfo(portableRaw),
+        setupAsset: toAssetInfo(setupRaw),
+      };
+    }
+
+    return {
+      status: 'up-to-date',
+      currentVersion,
+      latestVersion,
+      releaseUrl: release.html_url || `https://github.com/${GITHUB_REPO}/releases`,
+      portableAsset: toAssetInfo(portableRaw),
+      setupAsset: toAssetInfo(setupRaw),
+    };
+  } catch (err: any) {
+    const msg = String(err?.message || err).toLowerCase();
+    const isOffline =
+      msg.includes('fetch') ||
+      msg.includes('network') ||
+      msg.includes('timeout') ||
+      msg.includes('abort') ||
+      msg.includes('enotfound');
+    return {
+      status: isOffline ? 'offline' : 'error',
+      currentVersion,
+      message: isOffline
+        ? 'İnternet bağlantısı kurulamadı veya zaman aşımına uğradı.'
+        : err?.message || 'Güncelleme kontrolü başarısız oldu.',
+    };
+  }
+});
+
+ipcMain.handle('updater:download', async (_, { url, filename }: { url: string; filename: string }) => {
+  if (!url || !url.startsWith(GITHUB_DOWNLOAD_PREFIX)) {
+    return { success: false, error: 'Güvenlik: Yalnızca resmi Folix GitHub indirme bağlantıları kabul edilir.' };
+  }
+
+  const baseName = path.basename(filename || 'Folix_Update.exe');
+  let safeName = baseName.replace(/[<>:"/\\|?*]/g, '_');
+  if (!safeName.toLowerCase().endsWith('.exe')) {
+    safeName += '.exe';
+  }
+
+  const downloadsDir = path.resolve(app.getPath('downloads'));
+  await fs.mkdir(downloadsDir, { recursive: true });
+  const targetPath = path.resolve(downloadsDir, safeName);
+  const dirPrefix = downloadsDir.endsWith(path.sep) ? downloadsDir : downloadsDir + path.sep;
+  if (!targetPath.startsWith(dirPrefix)) {
+    return { success: false, error: 'Geçersiz hedef dosya yolu.' };
+  }
+
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Folix-Desktop' },
+      redirect: 'follow',
+    });
+
+    if (!res.ok || !res.body) {
+      return { success: false, error: `İndirme başarısız: HTTP ${res.status}` };
+    }
+
+    const total = parseInt(res.headers.get('content-length') || '0', 10) || 0;
+    let transferred = 0;
+
+    const writer = createWriteStream(targetPath);
+    const reader = res.body.getReader();
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          transferred += value.byteLength;
+          await new Promise<void>((resolve, reject) => {
+            writer.write(Buffer.from(value), (err) => (err ? reject(err) : resolve()));
+          });
+          const percent = total > 0 ? Math.min(100, Math.round((transferred / total) * 100)) : 0;
+          mainWindow?.webContents.send('updater:progress', { percent, transferred, total });
+        }
+      }
+      await new Promise<void>((resolve, reject) => {
+        writer.end((err?: Error | null) => (err ? reject(err) : resolve()));
+      });
+    } catch (streamErr) {
+      writer.destroy();
+      await fs.unlink(targetPath).catch(() => {});
+      throw streamErr;
+    }
+
+    return { success: true, filePath: targetPath };
+  } catch (err: any) {
+    return { success: false, error: err?.message || 'Dosya indirilemedi.' };
+  }
+});
+
+ipcMain.handle('updater:launchAndQuit', async (_, filePath: string) => {
+  if (!filePath) return false;
+  const downloadsDir = path.resolve(app.getPath('downloads'));
+  const resolved = path.resolve(filePath);
+  const dirPrefix = downloadsDir.endsWith(path.sep) ? downloadsDir : downloadsDir + path.sep;
+
+  if (!resolved.startsWith(dirPrefix) || !resolved.toLowerCase().endsWith('.exe')) {
+    console.warn('Güvenlik: Geçersiz çalıştırma yolu engellendi:', filePath);
+    return false;
+  }
+
+  await shell.openPath(resolved);
+  allowQuit = true;
+  app.quit();
   return true;
 });
 
