@@ -1,0 +1,3 @@
+@echo off
+echo PDF Master Gelistirici Modu Baslatiliyor...
+npm start
