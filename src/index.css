@@ -1,16 +1,61 @@
 @import "tailwindcss";
 
+:root,
+[data-theme="dark"] {
+  --bg-app: #141518;
+  --bg-sidebar: #1B1D22;
+  --bg-surface: #22252B;
+  --bg-surface-hover: #2A2E36;
+  --bg-subtle: #181A1F;
+  --border-default: #2F333C;
+  --border-strong: #3E4350;
+  --text-primary: #F3F4F6;
+  --text-secondary: #B8BDC8;
+  --text-muted: #8E95A3;
+  --accent: #DC1E28;
+  --accent-hover: #C21620;
+  --accent-soft: rgba(220, 30, 40, 0.14);
+  --accent-border: rgba(220, 30, 40, 0.35);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-app: #F5F5F4;
+  --bg-sidebar: #ECECE9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F2F2EF;
+  --bg-subtle: #EAEAE6;
+  --border-default: #DCDCD6;
+  --border-strong: #C4C4BC;
+  --text-primary: #18181B;
+  --text-secondary: #4B5058;
+  --text-muted: #686E78;
+  --accent: #D61B25;
+  --accent-hover: #B8141D;
+  --accent-soft: rgba(214, 27, 37, 0.10);
+  --accent-border: rgba(214, 27, 37, 0.28);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.16);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.28);
+  color-scheme: light;
+}
+
 @layer base {
   * {
     box-sizing: border-box;
   }
   body {
-    @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
   }
 }
 
-/* Custom modern scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -19,9 +64,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--scrollbar-thumb-hover);
 }

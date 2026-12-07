@@ -234,23 +234,23 @@ export function ConvertView({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
       {/* Sub-tab bar */}
-      <div className="h-12 border-b border-zinc-800 bg-zinc-900/60 px-6 flex items-center justify-between">
+      <div className="h-12 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveSubTab('imgToPdf')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer border ${
               activeSubTab === 'imgToPdf'
-                ? 'bg-orange-500/20 text-orange-400 border border-orange-500/40 font-semibold'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)] font-semibold'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border-transparent'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
             <span>Görsellerden PDF Oluştur</span>
             {images.length > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-zinc-800 text-zinc-300">
+              <span className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-[var(--bg-subtle)] text-[var(--text-primary)]">
                 {images.length}
               </span>
             )}
@@ -259,22 +259,19 @@ export function ConvertView({
           <button
             type="button"
             onClick={() => setActiveSubTab('pdfToImg')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer border ${
               activeSubTab === 'pdfToImg'
-                ? 'bg-orange-500/20 text-orange-400 border border-orange-500/40 font-semibold'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)] font-semibold'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border-transparent'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
             <span>PDF'i Görsellere Dönüştür (DPI)</span>
-            {pdfData && (
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            )}
           </button>
         </div>
 
         {activeSubTab === 'imgToPdf' && images.length > 0 && (
-          <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors">
+          <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] transition-colors">
             <Plus className="w-3.5 h-3.5" />
             <span>Daha Fazla Görsel Ekle</span>
             <input
@@ -304,7 +301,7 @@ export function ConvertView({
       {/* Mode 1: Images to PDF */}
       {activeSubTab === 'imgToPdf' && (
         images.length === 0 ? (
-          <div className="flex-1 flex flex-col justify-center items-center p-8 bg-zinc-950">
+          <div className="flex-1 flex flex-col justify-center items-center p-8 bg-[var(--bg-app)]">
             <FileDropZone
               onFilesSelected={handleImagesSelected}
               multi={true}
@@ -320,20 +317,22 @@ export function ConvertView({
               {images.map((img, idx) => (
                 <div
                   key={img.id}
-                  className="flex items-center justify-between p-3 bg-zinc-900/80 border border-zinc-800 rounded-xl group hover:border-zinc-700 transition-colors"
+                  className="flex items-center justify-between p-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl hover:border-[var(--border-strong)] transition-colors"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-400 shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-[12px] font-semibold text-[var(--text-secondary)] shrink-0">
                       {idx + 1}
                     </span>
                     <img
                       src={img.previewUrl}
                       alt={img.name}
-                      className="w-12 h-12 object-cover rounded-lg border border-zinc-800 shrink-0 bg-black/40"
+                      className="w-12 h-12 object-cover rounded-lg border border-[var(--border-default)] shrink-0 bg-black/20"
                     />
                     <div className="min-w-0">
-                      <h4 className="text-xs font-semibold text-zinc-200 truncate">{img.name}</h4>
-                      <p className="text-[11px] text-zinc-500">{formatBytes(img.size)}</p>
+                      <h4 className="text-[13px] font-semibold text-[var(--text-primary)] truncate">
+                        {img.name}
+                      </h4>
+                      <p className="text-[12px] text-[var(--text-secondary)]">{formatBytes(img.size)}</p>
                     </div>
                   </div>
 
@@ -342,7 +341,7 @@ export function ConvertView({
                       type="button"
                       onClick={() => moveUp(idx)}
                       disabled={idx === 0}
-                      className="p-1.5 rounded-lg bg-zinc-800/60 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-200 disabled:opacity-30 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors cursor-pointer"
                       title="Yukarı Taşı"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -351,16 +350,16 @@ export function ConvertView({
                       type="button"
                       onClick={() => moveDown(idx)}
                       disabled={idx === images.length - 1}
-                      className="p-1.5 rounded-lg bg-zinc-800/60 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-200 disabled:opacity-30 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors cursor-pointer"
                       title="Aşağı Taşı"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
-                    <div className="w-px h-4 bg-zinc-800 mx-1" />
+                    <div className="w-px h-4 bg-[var(--border-default)] mx-0.5" />
                     <button
                       type="button"
                       onClick={() => removeImage(img.id)}
-                      className="p-1.5 rounded-lg bg-zinc-800/60 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-rose-500/15 border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-rose-500 transition-colors cursor-pointer"
                       title="Listeden Kaldır"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -371,14 +370,14 @@ export function ConvertView({
             </div>
 
             {/* Bottom Actions for Images -> PDF */}
-            <div className="border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-zinc-400">Sayfa Boyutu:</span>
+                  <span className="text-[12px] text-[var(--text-secondary)]">Sayfa Boyutu:</span>
                   <select
                     value={pageSize}
                     onChange={(e) => setPageSize(e.target.value as 'A4' | 'fit')}
-                    className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-200 outline-none cursor-pointer"
+                    className="bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg px-2.5 py-1 text-[12px] text-[var(--text-primary)] outline-none cursor-pointer"
                   >
                     <option value="A4">Standart A4</option>
                     <option value="fit">Görsel Boyutu (Orijinal)</option>
@@ -387,11 +386,11 @@ export function ConvertView({
 
                 {pageSize === 'A4' && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-zinc-400">Yön:</span>
+                    <span className="text-[12px] text-[var(--text-secondary)]">Yön:</span>
                     <select
                       value={orientation}
                       onChange={(e) => setOrientation(e.target.value as 'portrait' | 'landscape')}
-                      className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-200 outline-none cursor-pointer"
+                      className="bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg px-2.5 py-1 text-[12px] text-[var(--text-primary)] outline-none cursor-pointer"
                     >
                       <option value="portrait">Dikey</option>
                       <option value="landscape">Yatay</option>
@@ -400,12 +399,12 @@ export function ConvertView({
                 )}
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-zinc-400">Çıktı Adı:</span>
+                  <span className="text-[12px] text-[var(--text-secondary)]">Çıktı Adı:</span>
                   <input
                     type="text"
                     value={outputPdfName}
                     onChange={(e) => setOutputPdfName(e.target.value)}
-                    className="bg-zinc-900 border border-zinc-800 focus:border-orange-500 rounded-lg px-3 py-1 text-xs text-zinc-200 outline-none w-52"
+                    className="bg-[var(--bg-subtle)] border border-[var(--border-default)] focus:border-[var(--accent)] rounded-lg px-3 py-1 text-[12px] text-[var(--text-primary)] outline-none w-52"
                   />
                 </div>
               </div>
@@ -414,7 +413,7 @@ export function ConvertView({
                 type="button"
                 onClick={handleConvertToPdf}
                 disabled={isConvertingToPdf}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {isConvertingToPdf ? (
                   <>
@@ -436,7 +435,7 @@ export function ConvertView({
       {/* Mode 2: PDF to Images */}
       {activeSubTab === 'pdfToImg' && (
         !pdfData ? (
-          <div className="flex-1 flex flex-col justify-center items-center p-8 bg-zinc-950">
+          <div className="flex-1 flex flex-col justify-center items-center p-8 bg-[var(--bg-app)]">
             <FileDropZone
               onFilesSelected={(files) => {
                 if (files.length > 0) {
@@ -455,15 +454,17 @@ export function ConvertView({
         ) : (
           <div className="flex-1 flex flex-col h-full overflow-hidden">
             {/* Header info */}
-            <div className="p-6 max-w-4xl mx-auto w-full flex-1 overflow-y-auto space-y-6">
-              <div className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-center justify-between">
+            <div className="p-6 max-w-4xl mx-auto w-full flex-1 overflow-y-auto space-y-5">
+              <div className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-center justify-between">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] shrink-0">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-sm font-semibold text-zinc-100 truncate">{pdfData.name}</h3>
-                    <p className="text-xs text-zinc-400 mt-0.5">
+                    <h3 className="text-[14px] font-semibold text-[var(--text-primary)] truncate">
+                      {pdfData.name}
+                    </h3>
+                    <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                       {formatBytes(pdfData.bytes.length)} • Dönüştürmeye hazır
                     </p>
                   </div>
@@ -472,55 +473,63 @@ export function ConvertView({
                 <button
                   type="button"
                   onClick={() => setPdfData(null)}
-                  className="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] transition-colors cursor-pointer"
                 >
                   Farklı PDF Seç
                 </button>
               </div>
 
               {/* Conversion Settings Card */}
-              <div className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-                  <Settings2 className="w-4 h-4 text-orange-400" />
+              <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-5">
+                <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--text-primary)]">
+                  <Settings2 className="w-4 h-4 text-[var(--accent)]" />
                   <span>Dönüştürme ve Çözünürlük Ayarları</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Format Selection */}
                   <div className="space-y-2">
-                    <label className="text-xs text-zinc-400 font-medium">Görsel Formatı</label>
+                    <label className="text-[12px] text-[var(--text-secondary)] font-medium">
+                      Görsel Formatı
+                    </label>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setImgFormat('png')}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           imgFormat === 'png'
-                            ? 'bg-orange-500/10 border-orange-500/50 text-orange-300 font-semibold'
-                            : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                            ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] font-semibold'
+                            : 'bg-[var(--bg-subtle)] border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                         }`}
                       >
-                        <p className="text-xs font-bold text-white">PNG</p>
-                        <p className="text-[11px] text-zinc-500 mt-0.5">Kayıpsız, keskin metinler</p>
+                        <p className="text-[13px] font-bold text-[var(--text-primary)]">PNG</p>
+                        <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                          Kayıpsız, keskin metinler
+                        </p>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setImgFormat('jpeg')}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           imgFormat === 'jpeg'
-                            ? 'bg-orange-500/10 border-orange-500/50 text-orange-300 font-semibold'
-                            : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                            ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] font-semibold'
+                            : 'bg-[var(--bg-subtle)] border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                         }`}
                       >
-                        <p className="text-xs font-bold text-white">JPEG</p>
-                        <p className="text-[11px] text-zinc-500 mt-0.5">Kompakt, küçük dosya boyutu</p>
+                        <p className="text-[13px] font-bold text-[var(--text-primary)]">JPEG</p>
+                        <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                          Kompakt, küçük dosya boyutu
+                        </p>
                       </button>
                     </div>
                   </div>
 
                   {/* DPI Selection */}
                   <div className="space-y-2">
-                    <label className="text-xs text-zinc-400 font-medium">Çözünürlük (DPI Kalitesi)</label>
+                    <label className="text-[12px] text-[var(--text-secondary)] font-medium">
+                      Çözünürlük (DPI Kalitesi)
+                    </label>
                     <div className="grid grid-cols-3 gap-2">
                       {[
                         { val: 72, label: '72 DPI', desc: 'Hızlı / Web' },
@@ -531,22 +540,22 @@ export function ConvertView({
                           key={item.val}
                           type="button"
                           onClick={() => setDpi(item.val)}
-                          className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                          className={`p-2.5 rounded-xl border text-center transition-colors cursor-pointer ${
                             dpi === item.val
-                              ? 'bg-orange-500/10 border-orange-500/50 text-orange-300 font-semibold'
-                              : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                              ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] font-semibold'
+                              : 'bg-[var(--bg-subtle)] border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                           }`}
                         >
-                          <p className="text-xs font-bold text-white">{item.label}</p>
-                          <p className="text-[10px] text-zinc-500 mt-0.5">{item.desc}</p>
+                          <p className="text-[12px] font-bold text-[var(--text-primary)]">{item.label}</p>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">{item.desc}</p>
                         </button>
                       ))}
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-zinc-950/40 border border-zinc-800/60 text-xs text-zinc-400 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] text-[12px] text-[var(--text-secondary)] flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>
                     Masaüstü sürümünde hedef bir klasör seçmeniz istenir ve tüm sayfalar tek tıkla klasöre ayrı ayrı numaralandırılarak kaydedilir.
                   </span>
@@ -555,11 +564,11 @@ export function ConvertView({
             </div>
 
             {/* Bottom Actions for PDF -> Images */}
-            <div className="border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md px-6 py-3.5 flex items-center justify-between">
+            <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 {isRenderingImages && renderProgress && (
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <div className="w-3.5 h-3.5 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+                  <div className="flex items-center gap-2 text-[12px] text-[var(--text-secondary)]">
+                    <div className="w-3.5 h-3.5 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
                     <span>
                       Dönüştürülüyor ({renderProgress.current} / {renderProgress.total} sayfa)...
                     </span>
@@ -571,7 +580,7 @@ export function ConvertView({
                 type="button"
                 onClick={handleExportPdfToImages}
                 disabled={isRenderingImages}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {isRenderingImages ? (
                   <>

@@ -269,26 +269,25 @@ export function SmartSplitView({
   const multiPageCount = documents ? documents.filter((d) => d.pageCount > 1).length : 0;
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
       {/* Configuration Header Bar */}
-      <div className="border-b border-zinc-800 bg-zinc-900/40 p-6 flex flex-col gap-5">
+      <div className="border-b border-[var(--border-default)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Sparkles className="w-4 h-4 text-orange-400" />
-              <h2 className="text-sm font-semibold text-zinc-100">
+            <div className="flex items-center gap-2 mb-0.5">
+              <Sparkles className="w-4 h-4 text-[var(--accent)]" />
+              <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">
                 İçeriğe Göre Akıllı Parçalama & İsimlendirme
               </h2>
             </div>
-            <p className="text-xs text-zinc-400 font-light">
-              Yüzlerce sayfalık toplu PDF'i metin içeriğini tarayarak otomatik parçalar ve
-              isimlendirir.
+            <p className="text-[12px] text-[var(--text-secondary)]">
+              Yüzlerce sayfalık toplu PDF'i metin içeriğini tarayarak otomatik parçalar ve isimlendirir.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-zinc-400">
-              Belge: <strong className="text-zinc-200">{originalFileName}</strong> ({totalPageCount}{' '}
+            <span className="text-[12px] text-[var(--text-secondary)]">
+              Belge: <strong className="text-[var(--text-primary)]">{originalFileName}</strong> ({totalPageCount}{' '}
               sayfa)
             </span>
           </div>
@@ -305,23 +304,27 @@ export function SmartSplitView({
                 key={key}
                 onClick={() => handlePresetChange(key)}
                 className={cn(
-                  'p-3.5 rounded-2xl border cursor-pointer transition-all flex items-start gap-3',
+                  'p-3.5 rounded-xl border cursor-pointer transition-colors flex items-start gap-3',
                   isSelected
-                    ? 'border-orange-500 bg-orange-500/10 shadow-sm shadow-orange-500/10'
-                    : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]'
                 )}
               >
                 <div
                   className={cn(
-                    'w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors',
-                    isSelected ? 'bg-orange-500 text-white' : 'bg-zinc-800 text-zinc-400'
+                    'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors',
+                    isSelected
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)]'
                   )}
                 >
                   <Icon className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-zinc-200 mb-0.5">{item.label}</h4>
-                  <p className="text-[11px] text-zinc-400 leading-snug">{item.desc}</p>
+                  <h4 className="text-[13px] font-semibold text-[var(--text-primary)] mb-0.5">
+                    {item.label}
+                  </h4>
+                  <p className="text-[12px] text-[var(--text-secondary)] leading-snug">{item.desc}</p>
                 </div>
               </div>
             );
@@ -329,30 +332,34 @@ export function SmartSplitView({
         </div>
 
         {/* Template & Keyword Inputs */}
-        <div className="flex flex-wrap items-center gap-4 bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4">
+        <div className="flex flex-wrap items-center gap-3.5 bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-xl p-3.5">
           {preset === 'fatura' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-zinc-400 whitespace-nowrap">Satıcı Kelimesi:</span>
+                <span className="text-[12px] text-[var(--text-secondary)] whitespace-nowrap">
+                  Satıcı Kelimesi:
+                </span>
                 <input
                   type="text"
                   value={customSaticiKeyword}
                   onChange={(e) => setCustomSaticiKeyword(e.target.value)}
                   placeholder="Örn: Düzenleyen, Satıcı..."
                   title="Faturanızda satıcı alanı farklı bir etiketle başlıyorsa buraya yazabilirsiniz (varsayılan: otomatik üst başlık ve şirket unvanı)"
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-orange-500 w-36"
+                  className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--text-primary)] outline-none focus:border-[var(--accent)] w-36"
                 />
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-zinc-400 whitespace-nowrap">Alıcı Kelimesi:</span>
+                <span className="text-[12px] text-[var(--text-secondary)] whitespace-nowrap">
+                  Alıcı Kelimesi:
+                </span>
                 <input
                   type="text"
                   value={customAliciKeyword}
                   onChange={(e) => setCustomAliciKeyword(e.target.value)}
                   placeholder="Örn: Sayın, Alıcı, Cari..."
                   title="Faturanızda alıcı alanı farklı bir kelimeyle başlıyorsa buraya yazabilirsiniz"
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-orange-500 w-36"
+                  className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--text-primary)] outline-none focus:border-[var(--accent)] w-36"
                 />
               </div>
             </>
@@ -360,24 +367,24 @@ export function SmartSplitView({
 
           {preset === 'custom' && (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-zinc-400">Bölme Kelimesi:</span>
+              <span className="text-[12px] text-[var(--text-secondary)]">Bölme Kelimesi:</span>
               <input
                 type="text"
                 value={customKeyword}
                 onChange={(e) => setCustomKeyword(e.target.value)}
                 placeholder="Örn: Sözleşme No:, Poliçe:"
-                className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-zinc-200 outline-none focus:border-orange-500 w-44"
+                className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg px-3 py-1.5 text-[12px] text-[var(--text-primary)] outline-none focus:border-[var(--accent)] w-44"
               />
             </div>
           )}
 
           <div className="flex-1 flex items-center gap-2 min-w-[240px]">
-            <span className="text-xs text-zinc-400 whitespace-nowrap">Şablon:</span>
+            <span className="text-[12px] text-[var(--text-secondary)] whitespace-nowrap">Şablon:</span>
             <input
               type="text"
               value={namingTemplate}
               onChange={(e) => setNamingTemplate(e.target.value)}
-              className="flex-1 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-zinc-200 outline-none focus:border-orange-500 font-mono"
+              className="flex-1 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg px-3 py-1.5 text-[12px] text-[var(--text-primary)] outline-none focus:border-[var(--accent)] font-mono"
             />
           </div>
 
@@ -386,9 +393,10 @@ export function SmartSplitView({
             {availableTokens.map((tok) => (
               <button
                 key={tok}
+                type="button"
                 onClick={() => addTokenToTemplate(tok)}
                 title="Şablona Ekle"
-                className="px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-orange-500/20 text-zinc-300 hover:text-orange-300 border border-zinc-700/60 text-[10px] font-mono transition-colors"
+                className="px-2 py-0.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--accent-soft)] text-[var(--text-secondary)] hover:text-[var(--accent)] border border-[var(--border-default)] text-[11px] font-mono transition-colors cursor-pointer"
               >
                 +{tok}
               </button>
@@ -396,9 +404,10 @@ export function SmartSplitView({
           </div>
 
           <button
+            type="button"
             onClick={handleStartAnalysis}
             disabled={isAnalyzing}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
           >
             {isAnalyzing ? (
               <>
@@ -424,45 +433,48 @@ export function SmartSplitView({
       <div className="flex-1 overflow-y-auto p-6">
         {!documents ? (
           <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto">
-            <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-orange-400 mb-4 shadow-xl">
-              <Search className="w-8 h-8" />
+            <div className="w-12 h-12 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-center justify-center text-[var(--accent)] mb-4">
+              <Search className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-semibold text-zinc-200 mb-1">Henüz Analiz Yapılmadı</h3>
-            <p className="text-xs text-zinc-400 mb-6 font-light">
+            <h3 className="text-[15px] font-semibold text-[var(--text-primary)] mb-1.5">
+              Henüz Analiz Yapılmadı
+            </h3>
+            <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed">
               Yukarıdaki şablonu belirleyip <strong>"İçeriği Tara & Analiz Et"</strong> butonuna basın.
               Her fatura veya bordro otomatik olarak ayrıştırılacaktır.
             </p>
           </div>
         ) : documents.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center">
-            <p className="text-sm text-zinc-400">
+            <p className="text-[13px] text-[var(--text-secondary)]">
               Belirtilen kriterlere uygun hiçbir ayrıştırma noktası bulunamadı.
             </p>
           </div>
         ) : (
           <div className="space-y-4 max-w-5xl mx-auto">
             {/* Summary Statistics Pill */}
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)]">
               <div className="flex items-center gap-3">
-                <span className="text-xs text-zinc-300">
-                  Toplam <strong className="text-orange-400 text-sm">{documents.length}</strong> belge
+                <span className="text-[13px] text-[var(--text-secondary)]">
+                  Toplam <strong className="text-[var(--accent)]">{documents.length}</strong> belge
                   tespit edildi ({totalPageCount} sayfa içinden).
                 </span>
                 {multiPageCount > 0 && (
-                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-950/60 text-blue-300 border border-blue-800/40">
+                  <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/30">
                     {multiPageCount} adet çok sayfalı belge tek parça yapıldı
                   </span>
                 )}
               </div>
 
               <button
+                type="button"
                 onClick={toggleSelectAll}
-                className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white"
+                className="flex items-center gap-1.5 text-[12px] text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
               >
                 {selectedCount === documents.length ? (
-                  <CheckSquare className="w-4 h-4 text-orange-400" />
+                  <CheckSquare className="w-4 h-4 text-[var(--accent)]" />
                 ) : (
-                  <Square className="w-4 h-4 text-zinc-500" />
+                  <Square className="w-4 h-4 text-[var(--text-muted)]" />
                 )}
                 <span>
                   Tümünü Seç ({selectedCount}/{documents.length})
@@ -471,7 +483,7 @@ export function SmartSplitView({
             </div>
 
             {/* Document List Table */}
-            <div className="border border-zinc-800 rounded-2xl overflow-hidden bg-zinc-900/40 divide-y divide-zinc-800/60">
+            <div className="border border-[var(--border-default)] rounded-xl overflow-hidden bg-[var(--bg-surface)] divide-y divide-[var(--border-default)]">
               {documents.map((doc, idx) => {
                 const hasAlici = doc.detectedValues['ALICI'] && doc.detectedValues['ALICI'].trim().length > 0;
                 const hasSatici = doc.detectedValues['SATICI'] && doc.detectedValues['SATICI'].trim().length > 0;
@@ -480,36 +492,36 @@ export function SmartSplitView({
                     key={doc.id}
                     className={cn(
                       'p-3.5 flex flex-wrap items-center justify-between gap-3 transition-colors',
-                      doc.selected ? 'hover:bg-zinc-800/40' : 'opacity-50 bg-zinc-950/40'
+                      doc.selected ? 'hover:bg-[var(--bg-surface-hover)]' : 'opacity-50'
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-[190px]">
                       <div
                         onClick={() => toggleSelect(doc.id)}
                         className={cn(
-                          'w-5 h-5 rounded-md border flex items-center justify-center cursor-pointer transition-colors',
+                          'w-5 h-5 rounded border flex items-center justify-center cursor-pointer transition-colors',
                           doc.selected
-                            ? 'bg-orange-500 border-orange-500 text-white'
-                            : 'border-zinc-700 bg-zinc-800 text-transparent'
+                            ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                            : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-transparent'
                         )}
                       >
                         <CheckSquare className="w-3.5 h-3.5" />
                       </div>
 
-                      <span className="text-xs font-mono font-semibold text-zinc-500 w-7">
+                      <span className="text-[12px] font-mono font-semibold text-[var(--text-muted)] w-7">
                         #{idx + 1}
                       </span>
 
-                      <FileText className="w-4 h-4 text-orange-400 shrink-0" />
+                      <FileText className="w-4 h-4 text-[var(--accent)] shrink-0" />
 
                       <div>
-                        <span className="text-xs font-semibold text-zinc-200">
+                        <span className="text-[12px] font-semibold text-[var(--text-primary)]">
                           Sayfa{' '}
                           {doc.startPage === doc.endPage
                             ? doc.startPage
                             : `${doc.startPage} - ${doc.endPage}`}
                         </span>
-                        <span className="ml-1.5 text-[10px] text-zinc-500">
+                        <span className="ml-1.5 text-[11px] text-[var(--text-muted)]">
                           ({doc.pageCount} sayfa)
                         </span>
                       </div>
@@ -518,18 +530,18 @@ export function SmartSplitView({
                     {/* Detected Badges */}
                     <div className="flex items-center gap-2 flex-wrap text-[11px]">
                       {doc.detectedValues['FATURA_NO'] && (
-                        <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/50">
-                          <strong className="text-orange-400 font-normal">No:</strong>{' '}
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border-default)]">
+                          <strong className="text-[var(--accent)] font-normal">No:</strong>{' '}
                           {doc.detectedValues['FATURA_NO']}
                         </span>
                       )}
 
                       {preset === 'fatura' && hasSatici && (
                         <span
-                          className="px-2 py-0.5 rounded-md bg-blue-950/40 text-blue-300 border border-blue-800/40 max-w-[200px] truncate"
+                          className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/30 max-w-[200px] truncate"
                           title={doc.detectedValues['SATICI']}
                         >
-                          <strong className="font-normal text-blue-400">Satıcı:</strong>{' '}
+                          <strong className="font-normal">Satıcı:</strong>{' '}
                           {doc.detectedValues['SATICI']}
                         </span>
                       )}
@@ -537,28 +549,28 @@ export function SmartSplitView({
                       {preset === 'fatura' && (
                         hasAlici ? (
                           <span
-                            className="px-2 py-0.5 rounded-md bg-emerald-950/40 text-emerald-300 border border-emerald-800/40 max-w-[220px] truncate"
+                            className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 max-w-[220px] truncate"
                             title={doc.detectedValues['ALICI']}
                           >
-                            <strong className="font-normal text-emerald-400">Alıcı:</strong>{' '}
+                            <strong className="font-normal">Alıcı:</strong>{' '}
                             {doc.detectedValues['ALICI']}
                           </span>
                         ) : (
-                          <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-950/40 text-amber-300 border border-amber-800/40 text-[10px]">
-                            <AlertTriangle className="w-3 h-3 text-amber-400" />
+                          <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[11px]">
+                            <AlertTriangle className="w-3 h-3" />
                             Alıcı otomatik bulunamadı
                           </span>
                         )
                       )}
 
                       {doc.detectedValues['VKN'] && (
-                        <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 border border-zinc-700/50">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-default)]">
                           VKN: {doc.detectedValues['VKN']}
                         </span>
                       )}
 
                       {doc.detectedValues['AD_SOYAD'] && (
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-950/40 text-emerald-300 border border-emerald-800/40">
+                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
                           {doc.detectedValues['AD_SOYAD']}
                         </span>
                       )}
@@ -570,17 +582,18 @@ export function SmartSplitView({
                         type="text"
                         value={doc.customFilename}
                         onChange={(e) => updateFilename(doc.id, e.target.value)}
-                        className="w-full bg-zinc-950 border border-zinc-800 focus:border-orange-500 rounded-lg px-2.5 py-1 text-xs text-zinc-200 font-mono outline-none"
+                        className="w-full bg-[var(--bg-subtle)] border border-[var(--border-default)] focus:border-[var(--accent)] rounded-lg px-2.5 py-1 text-[12px] text-[var(--text-primary)] font-mono outline-none"
                       />
                     </div>
 
                     {/* View Text Button */}
                     <button
+                      type="button"
                       onClick={() => setInspectDoc(doc)}
                       title="Sayfa Metnini İncele"
-                      className="flex items-center gap-1 px-2 py-1 rounded-lg bg-zinc-800/70 hover:bg-zinc-700 text-zinc-300 hover:text-white text-[11px] border border-zinc-700/50 transition-colors"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] text-[11px] border border-[var(--border-default)] transition-colors cursor-pointer"
                     >
-                      <Eye className="w-3.5 h-3.5 text-zinc-400" />
+                      <Eye className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                       <span>Metni Gör</span>
                     </button>
                   </div>
@@ -593,34 +606,35 @@ export function SmartSplitView({
 
       {/* Text Inspection Modal */}
       {inspectDoc && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-6">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-4 border-b border-zinc-800 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-6">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-4 border-b border-[var(--border-default)] flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-zinc-100">
+                <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
                   Sayfa Metin Satırları — Fatura #{inspectDoc.documentIndex} (Sayfa{' '}
                   {inspectDoc.startPage})
                 </h3>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                   Satıcı veya Alıcı unvanı olan satırın yanındaki butona tıklayarak bu belge için anında atayabilirsiniz:
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setInspectDoc(null)}
-                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white"
+                className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-1.5 font-mono text-xs">
+            <div className="flex-1 overflow-y-auto p-4 space-y-1.5 font-mono text-[12px]">
               {inspectDoc.rawLines && inspectDoc.rawLines.length > 0 ? (
                 inspectDoc.rawLines.map((line, idx) => (
                   <div
                     key={idx}
-                    className="p-2 rounded-xl bg-zinc-950/60 border border-zinc-800/80 hover:border-zinc-700 flex items-center justify-between gap-3 group transition-all"
+                    className="p-2 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-between gap-3 group transition-colors"
                   >
-                    <span className="text-zinc-300 group-hover:text-white select-all break-words flex-1">
+                    <span className="text-[var(--text-primary)] select-all break-words flex-1">
                       {line}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -628,7 +642,7 @@ export function SmartSplitView({
                         type="button"
                         onClick={() => handleSetSaticiFromLine(inspectDoc.id, line)}
                         title="Bu satırı Satıcı Ünvanı yap"
-                        className="px-2 py-1 rounded-lg bg-blue-950/60 hover:bg-blue-900/80 text-blue-300 border border-blue-800/40 text-[10px] font-sans flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 border border-blue-500/30 text-[11px] font-sans flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Building2 className="w-3 h-3" /> Satıcı Yap
                       </button>
@@ -636,7 +650,7 @@ export function SmartSplitView({
                         type="button"
                         onClick={() => handleSetAliciFromLine(inspectDoc.id, line)}
                         title="Bu satırı Alıcı Ünvanı yap"
-                        className="px-2 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-800/40 text-[10px] font-sans flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 text-[11px] font-sans flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Check className="w-3 h-3" /> Alıcı Yap
                       </button>
@@ -644,16 +658,17 @@ export function SmartSplitView({
                   </div>
                 ))
               ) : (
-                <p className="text-zinc-500 text-center py-8">
+                <p className="text-[var(--text-muted)] text-center py-8">
                   Bu sayfada okunabilir metin bulunamadı.
                 </p>
               )}
             </div>
 
-            <div className="p-3 border-t border-zinc-800 bg-zinc-950/50 flex justify-end">
+            <div className="p-3 border-t border-[var(--border-default)] bg-[var(--bg-subtle)] flex justify-end">
               <button
+                type="button"
                 onClick={() => setInspectDoc(null)}
-                className="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-300"
+                className="px-4 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[12px] font-medium text-[var(--text-primary)] cursor-pointer"
               >
                 Kapat
               </button>
@@ -664,10 +679,10 @@ export function SmartSplitView({
 
       {/* Bottom Save Bar */}
       {documents && documents.length > 0 && (
-        <div className="border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="text-xs text-zinc-400">
-              Kaydedilecek: <strong className="text-white">{selectedCount}</strong> /{' '}
+            <span className="text-[12px] text-[var(--text-secondary)]">
+              Kaydedilecek: <strong className="text-[var(--text-primary)]">{selectedCount}</strong> /{' '}
               {documents.length} belge
             </span>
           </div>
@@ -677,7 +692,7 @@ export function SmartSplitView({
               <button
                 type="button"
                 onClick={() => window.electronAPI?.openFolder(savedFolder)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-800/40 text-xs text-emerald-300 hover:text-emerald-200 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[12px] text-emerald-500 hover:opacity-80 transition-opacity cursor-pointer"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
                 <span>Son Kaydedilen Klasörü Aç</span>
@@ -688,7 +703,7 @@ export function SmartSplitView({
               type="button"
               onClick={handleBatchSave}
               disabled={isSplitting || selectedCount === 0}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 active:scale-95 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isSplitting ? (
                 <>

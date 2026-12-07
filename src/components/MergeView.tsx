@@ -134,7 +134,7 @@ export function MergeView() {
 
   if (files.length === 0) {
     return (
-      <div className="flex-1 flex flex-col justify-center items-center p-8 bg-zinc-950">
+      <div className="flex-1 flex flex-col justify-center items-center p-8 bg-[var(--bg-app)]">
         <PasswordAlertModal
           isOpen={isPasswordModalOpen}
           onClose={() => setIsPasswordModalOpen(false)}
@@ -151,7 +151,7 @@ export function MergeView() {
   }
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
       <PasswordAlertModal
         isOpen={isPasswordModalOpen}
         onClose={() => setIsPasswordModalOpen(false)}
@@ -159,19 +159,20 @@ export function MergeView() {
       />
 
       {/* Top Bar with summary & Add More */}
-      <div className="h-14 border-b border-zinc-800 bg-zinc-900/40 px-6 flex items-center justify-between">
+      <div className="h-13 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-zinc-300 font-medium">
-            <Layers className="w-4 h-4 text-orange-400" />
+          <div className="flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
+            <Layers className="w-4 h-4 text-[var(--accent)]" />
             <span>
-              <strong className="text-white">{files.length}</strong> belge (Toplam{' '}
-              <strong className="text-white">{totalPages}</strong> sayfa, {formatBytes(totalSize)})
+              <strong className="text-[var(--text-primary)]">{files.length}</strong> belge (Toplam{' '}
+              <strong className="text-[var(--text-primary)]">{totalPages}</strong> sayfa,{' '}
+              {formatBytes(totalSize)})
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors">
+          <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] transition-colors">
             <Plus className="w-3.5 h-3.5" />
             <span>Daha Fazla Belge Ekle</span>
             <input
@@ -199,22 +200,24 @@ export function MergeView() {
       </div>
 
       {/* Reorderable List of Files */}
-      <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full space-y-3">
+      <div className="flex-1 overflow-y-auto p-6 max-w-4xl mx-auto w-full space-y-2.5">
         {files.map((file, idx) => (
           <div
             key={file.id}
-            className="flex items-center justify-between p-4 bg-zinc-900/80 border border-zinc-800 rounded-2xl group hover:border-zinc-700 transition-colors"
+            className="flex items-center justify-between p-3.5 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl hover:border-[var(--border-strong)] transition-colors"
           >
-            <div className="flex items-center gap-4 min-w-0">
-              <span className="w-7 h-7 rounded-xl bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-400 shrink-0">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="w-7 h-7 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-[12px] font-semibold text-[var(--text-secondary)] shrink-0">
                 {idx + 1}
               </span>
-              <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
-                <FileText className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] shrink-0">
+                <FileText className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h4 className="text-xs font-semibold text-zinc-200 truncate">{file.name}</h4>
-                <div className="flex items-center gap-3 text-[11px] text-zinc-500 mt-0.5">
+                <h4 className="text-[13px] font-semibold text-[var(--text-primary)] truncate">
+                  {file.name}
+                </h4>
+                <div className="flex items-center gap-2.5 text-[12px] text-[var(--text-secondary)] mt-0.5">
                   <span>{file.pageCount} sayfa</span>
                   <span>•</span>
                   <span>{formatBytes(file.size)}</span>
@@ -227,7 +230,7 @@ export function MergeView() {
                 type="button"
                 onClick={() => moveUp(idx)}
                 disabled={idx === 0}
-                className="p-1.5 rounded-lg bg-zinc-800/60 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-200 disabled:opacity-30 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors cursor-pointer"
                 title="Yukarı Taşı"
               >
                 <ArrowUp className="w-4 h-4" />
@@ -236,16 +239,16 @@ export function MergeView() {
                 type="button"
                 onClick={() => moveDown(idx)}
                 disabled={idx === files.length - 1}
-                className="p-1.5 rounded-lg bg-zinc-800/60 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-200 disabled:opacity-30 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors cursor-pointer"
                 title="Aşağı Taşı"
               >
                 <ArrowDown className="w-4 h-4" />
               </button>
-              <div className="w-px h-4 bg-zinc-800 mx-1" />
+              <div className="w-px h-4 bg-[var(--border-default)] mx-0.5" />
               <button
                 type="button"
                 onClick={() => removeFile(file.id)}
-                className="p-1.5 rounded-lg bg-zinc-800/60 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-rose-500/15 border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-rose-500 transition-colors cursor-pointer"
                 title="Listeden Kaldır"
               >
                 <Trash2 className="w-4 h-4" />
@@ -255,22 +258,22 @@ export function MergeView() {
         ))}
       </div>
 
-      {/* Bottom Floating Bar */}
-      <div className="border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      {/* Bottom Bar */}
+      <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="text-xs text-zinc-400">Çıktı Belge Adı:</span>
+          <span className="text-[12px] text-[var(--text-secondary)]">Çıktı Belge Adı:</span>
           <input
             type="text"
             value={mergedName}
             onChange={(e) => setMergedName(e.target.value)}
-            className="bg-zinc-900 border border-zinc-800 focus:border-orange-500 rounded-lg px-3 py-1.5 text-xs text-zinc-200 outline-none w-64"
+            className="bg-[var(--bg-subtle)] border border-[var(--border-default)] focus:border-[var(--accent)] rounded-lg px-3 py-1.5 text-[12px] text-[var(--text-primary)] outline-none w-64"
           />
         </div>
 
         <div className="flex items-center gap-3">
           {savedFilePath && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-800/40 text-xs text-emerald-300">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[12px] text-emerald-500">
+              <CheckCircle2 className="w-3.5 h-3.5" />
               <button
                 type="button"
                 onClick={() => window.electronAPI?.openFile(savedFilePath)}
@@ -292,7 +295,7 @@ export function MergeView() {
             type="button"
             onClick={handleMerge}
             disabled={isMerging || files.length < 2}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
           >
             {isMerging ? (
               <>

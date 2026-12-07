@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UploadCloud, FileText, Plus } from 'lucide-react';
+import { FileUp, Plus } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 interface FileDropZoneProps {
@@ -13,7 +13,7 @@ interface FileDropZoneProps {
 export function FileDropZone({
   onFilesSelected,
   title = 'PDF dosyasını buraya sürükleyin',
-  subtitle = 'veya bilgisayarınızdan seçmek için tıklayın',
+  subtitle = 'Bilgisayarınızdan bir dosya seçin veya bu alana bırakın',
   acceptTypes = '.pdf',
   multi = false,
 }: FileDropZoneProps) {
@@ -39,7 +39,6 @@ export function FileDropZone({
         console.error('Dosya açma hatası:', err);
       }
     } else {
-      // Browser fallback input trigger
       document.getElementById('web-file-input')?.click();
     }
   };
@@ -63,7 +62,7 @@ export function FileDropZone({
 
     setIsLoading(false);
     onFilesSelected(loadedFiles);
-    e.target.value = ''; // Reset input
+    e.target.value = '';
   };
 
   const handleDrop = async (e: React.DragEvent) => {
@@ -100,10 +99,10 @@ export function FileDropZone({
       onDrop={handleDrop}
       onClick={handleNativeOpen}
       className={cn(
-        'relative border-2 border-dashed rounded-3xl p-12 flex flex-col items-center justify-center cursor-pointer transition-all duration-200 group text-center max-w-xl mx-auto w-full my-auto',
+        'relative rounded-xl border p-8 flex flex-col items-center justify-center cursor-pointer transition-colors duration-150 text-center max-w-lg mx-auto w-full',
         isDragOver
-          ? 'border-orange-500 bg-orange-500/5 scale-[1.01]'
-          : 'border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 hover:bg-zinc-900/60'
+          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+          : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
       )}
     >
       <input
@@ -115,23 +114,36 @@ export function FileDropZone({
         onChange={handleWebFileChange}
       />
 
-      <div className="w-16 h-16 rounded-2xl bg-zinc-800/80 border border-zinc-700 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-orange-500/50 group-hover:text-orange-400 transition-all duration-300 text-zinc-400 shadow-xl">
+      <div
+        className={cn(
+          'w-12 h-12 rounded-lg border flex items-center justify-center mb-4 transition-colors',
+          isDragOver
+            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+            : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+        )}
+      >
         {isLoading ? (
-          <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-5 h-5 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
         ) : (
-          <UploadCloud className="w-8 h-8" />
+          <FileUp className="w-5 h-5" />
         )}
       </div>
 
-      <h3 className="text-lg font-semibold text-zinc-100 mb-1 tracking-tight">
+      <h3 className="text-[16px] font-semibold text-[var(--text-primary)] mb-1.5">
         {isLoading ? 'Dosya okunuyor...' : title}
       </h3>
-      <p className="text-xs text-zinc-400 max-w-sm mb-6 font-light">{subtitle}</p>
+      <p className="text-[13px] font-normal text-[var(--text-secondary)] max-w-sm mb-5 leading-relaxed">
+        {subtitle}
+      </p>
 
-      <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 transition-all">
-        <Plus className="w-3.5 h-3.5" />
+      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] transition-colors">
+        <Plus className="w-4 h-4" />
         <span>Dosya Seç</span>
       </div>
+
+      <p className="text-[12px] text-[var(--text-muted)] mt-3">
+        veya dosyayı bu alana sürükleyip bırakın
+      </p>
     </div>
   );
 }

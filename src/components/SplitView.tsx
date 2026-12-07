@@ -239,18 +239,18 @@ export function SplitView({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
       {/* Top Split Strategy Selector */}
-      <div className="h-14 border-b border-zinc-800 bg-zinc-900/40 px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="h-13 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <button
             type="button"
             onClick={() => setSplitMode('ranges')}
             className={cn(
-              'px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer',
+              'px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer',
               splitMode === 'ranges'
-                ? 'bg-orange-600 text-white shadow-sm font-semibold'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60'
+                ? 'bg-[var(--accent)] text-white'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
             )}
           >
             Aralıklara Göre Böl
@@ -260,10 +260,10 @@ export function SplitView({
             type="button"
             onClick={() => setSplitMode('syntax')}
             className={cn(
-              'px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer',
+              'px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer',
               splitMode === 'syntax'
-                ? 'bg-orange-600 text-white shadow-sm font-semibold'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60'
+                ? 'bg-[var(--accent)] text-white'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
             )}
           >
             Hızlı Sözdizimi (1-3, 5, 8-10)
@@ -273,10 +273,10 @@ export function SplitView({
             type="button"
             onClick={() => setSplitMode('custom')}
             className={cn(
-              'px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer',
+              'px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer',
               splitMode === 'custom'
-                ? 'bg-orange-600 text-white shadow-sm font-semibold'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60'
+                ? 'bg-[var(--accent)] text-white'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
             )}
           >
             Seçili Sayfaları Ayıkla
@@ -286,37 +286,39 @@ export function SplitView({
             type="button"
             onClick={() => setSplitMode('all')}
             className={cn(
-              'px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer',
+              'px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer',
               splitMode === 'all'
-                ? 'bg-orange-600 text-white shadow-sm font-semibold'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60'
+                ? 'bg-[var(--accent)] text-white'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
             )}
           >
             Her Sayfayı Tek Tek Böl
           </button>
         </div>
 
-        <span className="text-xs text-zinc-400">
-          Toplam <strong>{initialPages.length}</strong> sayfa
+        <span className="text-[12px] text-[var(--text-secondary)]">
+          Toplam <strong className="text-[var(--text-primary)]">{initialPages.length}</strong> sayfa
         </span>
       </div>
 
       {/* Main Mode Content */}
-      <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full">
+      <div className="flex-1 overflow-y-auto p-6 max-w-4xl mx-auto w-full">
         {/* Mode 1: Ranges */}
         {splitMode === 'ranges' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between mb-4">
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between mb-3">
               <div>
-                <h3 className="text-sm font-semibold text-zinc-200">Sayfa Aralıkları Tanımla</h3>
-                <p className="text-xs text-zinc-500">
+                <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                  Sayfa Aralıkları Tanımla
+                </h3>
+                <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                   Her aralık bağımsız bir PDF dosyası olarak kaydedilecektir.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={addRange}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Yeni Aralık Ekle</span>
@@ -326,21 +328,21 @@ export function SplitView({
             {ranges.map((r, idx) => (
               <div
                 key={r.id}
-                className="flex items-center gap-4 p-4 bg-zinc-900 border border-zinc-800 rounded-2xl"
+                className="flex items-center gap-4 p-3.5 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl"
               >
-                <span className="text-xs font-bold text-orange-400 w-6">#{idx + 1}</span>
+                <span className="text-[12px] font-semibold text-[var(--accent)] w-6">#{idx + 1}</span>
 
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="text-zinc-400">Başlangıç:</span>
+                <div className="flex items-center gap-2 text-[12px]">
+                  <span className="text-[var(--text-secondary)]">Başlangıç:</span>
                   <input
                     type="number"
                     min={1}
                     max={initialPages.length}
                     value={r.start}
                     onChange={(e) => updateRange(r.id, { start: parseInt(e.target.value) || 1 })}
-                    className="w-16 bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-center text-zinc-200 outline-none focus:border-orange-500"
+                    className="w-16 bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg px-2.5 py-1 text-center text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                   />
-                  <span className="text-zinc-400 ml-2">Bitiş:</span>
+                  <span className="text-[var(--text-secondary)] ml-2">Bitiş:</span>
                   <input
                     type="number"
                     min={r.start}
@@ -351,7 +353,7 @@ export function SplitView({
                         end: Math.min(initialPages.length, parseInt(e.target.value) || r.start),
                       })
                     }
-                    className="w-16 bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-center text-zinc-200 outline-none focus:border-orange-500"
+                    className="w-16 bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg px-2.5 py-1 text-center text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                   />
                 </div>
 
@@ -360,7 +362,7 @@ export function SplitView({
                     type="text"
                     value={r.name}
                     onChange={(e) => updateRange(r.id, { name: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1 text-xs text-zinc-200 outline-none focus:border-orange-500"
+                    className="w-full bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg px-3 py-1 text-[12px] text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                     placeholder="Dosya adı..."
                   />
                 </div>
@@ -369,7 +371,7 @@ export function SplitView({
                   <button
                     type="button"
                     onClick={() => removeRange(r.id)}
-                    className="p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                    className="p-1.5 text-[var(--text-secondary)] hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -381,17 +383,19 @@ export function SplitView({
 
         {/* Mode 2: Syntax String */}
         {splitMode === 'syntax' && (
-          <div className="space-y-6">
-            <div className="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-4">
+          <div className="space-y-5">
+            <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-100">Hızlı Sayfa Aralığı Yazımı</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    Hızlı Sayfa Aralığı Yazımı
+                  </h3>
+                  <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                     Virgülle ayırarak tek tek sayfa ve tire ile aralık belirtebilirsiniz.
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-                  <HelpCircle className="w-4 h-4 text-orange-400" />
+                <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-secondary)]">
+                  <HelpCircle className="w-4 h-4 text-[var(--accent)]" />
                   <span>Örnek: 1-3, 5, 8-10</span>
                 </div>
               </div>
@@ -402,17 +406,17 @@ export function SplitView({
                   value={rangeInput}
                   onChange={(e) => setRangeInput(e.target.value)}
                   placeholder="Örnek: 1-3, 5, 8-12"
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-zinc-100 font-mono outline-none transition-colors"
+                  className="w-full bg-[var(--bg-subtle)] border border-[var(--border-default)] focus:border-[var(--accent)] rounded-lg px-4 py-2.5 text-[13px] text-[var(--text-primary)] font-mono outline-none transition-colors"
                 />
 
                 {syntaxError && (
-                  <p className="text-xs text-rose-400 mt-2 font-medium">⚠️ {syntaxError}</p>
+                  <p className="text-[12px] text-rose-500 mt-2 font-medium">{syntaxError}</p>
                 )}
               </div>
 
               {/* Quick suggestion buttons */}
               <div className="flex items-center gap-2 flex-wrap pt-1">
-                <span className="text-[11px] text-zinc-500">Hızlı Seçenekler:</span>
+                <span className="text-[12px] text-[var(--text-muted)]">Hızlı Seçenekler:</span>
                 <button
                   type="button"
                   disabled={initialPages.length < 2}
@@ -421,14 +425,14 @@ export function SplitView({
                     const mid = Math.ceil(initialPages.length / 2);
                     setRangeInput(`1-${mid}, ${mid + 1}-${initialPages.length}`);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-800 text-[11px] text-zinc-300 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[12px] text-[var(--text-primary)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
                 >
                   Yarıya Böl (1-N/2, N/2-Son)
                 </button>
                 <button
                   type="button"
                   onClick={() => setRangeInput('1')}
-                  className="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-800 text-[11px] text-zinc-300 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[12px] text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
                   Sadece İlk Sayfa (Kapak)
                 </button>
@@ -438,22 +442,24 @@ export function SplitView({
             {/* Live preview cards of parsed pieces */}
             {parsedSyntaxRanges.length > 0 && (
               <div className="space-y-3">
-                <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+                <h4 className="text-[12px] font-semibold text-[var(--text-secondary)]">
                   Oluşturulacak Dosyalar ({parsedSyntaxRanges.length} adet)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {parsedSyntaxRanges.map((part, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between"
+                      className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xs font-bold text-orange-400">
+                        <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[12px] font-bold text-[var(--accent)]">
                           {idx + 1}
                         </div>
                         <div>
-                          <p className="text-xs font-semibold text-zinc-200">{part.name}</p>
-                          <p className="text-[11px] text-zinc-500">
+                          <p className="text-[12px] font-semibold text-[var(--text-primary)]">
+                            {part.name}
+                          </p>
+                          <p className="text-[11px] text-[var(--text-secondary)]">
                             {part.pageIndices.length === 1
                               ? `Sayfa ${part.pageIndices[0] + 1}`
                               : `Sayfalar ${part.pageIndices[0] + 1} - ${part.pageIndices[part.pageIndices.length - 1] + 1} (${part.pageIndices.length} sayfa)`}
@@ -473,10 +479,10 @@ export function SplitView({
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-sm font-semibold text-zinc-200">
+                <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
                   Ayıklamak İstediğiniz Sayfaları Seçin ({selectedPages.size} seçildi)
                 </h3>
-                <p className="text-xs text-zinc-500">
+                <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                   Tıkladığınız sayfalar birleştirilip tek bir yeni PDF olarak oluşturulacaktır.
                 </p>
               </div>
@@ -485,14 +491,14 @@ export function SplitView({
                 <button
                   type="button"
                   onClick={selectAllPages}
-                  className="px-2.5 py-1 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors cursor-pointer"
+                  className="px-2.5 py-1.5 text-[12px] rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
                   Tümünü Seç
                 </button>
                 <button
                   type="button"
                   onClick={clearSelection}
-                  className="px-2.5 py-1 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors cursor-pointer"
+                  className="px-2.5 py-1.5 text-[12px] rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] transition-colors cursor-pointer"
                 >
                   Temizle
                 </button>
@@ -507,20 +513,20 @@ export function SplitView({
                     key={page.id}
                     onClick={() => togglePageSelection(page.pageNumber)}
                     className={cn(
-                      'p-2 rounded-xl border flex flex-col items-center gap-2 cursor-pointer transition-all duration-200',
+                      'p-2 rounded-xl border flex flex-col items-center gap-2 cursor-pointer transition-colors duration-150',
                       isSelected
-                        ? 'border-orange-500 bg-orange-500/10 ring-2 ring-orange-500/30'
-                        : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-2 ring-[var(--accent-soft)]'
+                        : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
                     )}
                   >
-                    <div className="w-full aspect-[3/4] bg-zinc-950 rounded-lg overflow-hidden flex items-center justify-center p-1">
+                    <div className="w-full aspect-[3/4] bg-[var(--bg-subtle)] rounded-lg overflow-hidden flex items-center justify-center p-1">
                       <img
                         src={page.thumbnailUrl}
                         alt={`Sayfa ${page.pageNumber}`}
                         className="max-h-full object-contain pointer-events-none"
                       />
                     </div>
-                    <span className="text-[11px] font-semibold text-zinc-300">
+                    <span className="text-[11px] font-semibold text-[var(--text-primary)]">
                       Sayfa {page.pageNumber}
                     </span>
                   </div>
@@ -532,15 +538,15 @@ export function SplitView({
 
         {/* Mode 4: All single pages */}
         {splitMode === 'all' && (
-          <div className="text-center py-16">
-            <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 text-orange-400 shadow-xl">
-              <Scissors className="w-8 h-8" />
+          <div className="text-center py-14 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-8">
+            <div className="w-12 h-12 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center mx-auto mb-4 text-[var(--accent)]">
+              <Scissors className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-semibold text-zinc-100 mb-1">
+            <h3 className="text-[15px] font-semibold text-[var(--text-primary)] mb-1.5">
               Tüm Sayfaları Bağımsız PDF Yap
             </h3>
-            <p className="text-xs text-zinc-400 max-w-md mx-auto mb-6">
-              Bu belgedeki toplam <strong>{initialPages.length} sayfanın her biri</strong> ayrı birer PDF
+            <p className="text-[13px] text-[var(--text-secondary)] max-w-md mx-auto">
+              Bu belgedeki toplam <strong className="text-[var(--text-primary)]">{initialPages.length} sayfanın her biri</strong> ayrı birer PDF
               olarak seçilen klasöre kaydedilecektir.
             </p>
           </div>
@@ -548,8 +554,8 @@ export function SplitView({
       </div>
 
       {/* Bottom Export Bar */}
-      <div className="border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md px-6 py-3 flex items-center justify-between">
-        <div className="text-xs text-zinc-400">
+      <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex items-center justify-between">
+        <div className="text-[12px] text-[var(--text-secondary)]">
           {splitMode === 'ranges' && `${ranges.length} parça oluşturulacak`}
           {splitMode === 'syntax' && `${parsedSyntaxRanges.length} parça oluşturulacak`}
           {splitMode === 'custom' && `${selectedPages.size} sayfa tek bir PDF'te toplanacak`}
@@ -560,7 +566,7 @@ export function SplitView({
           type="button"
           onClick={handleSplit}
           disabled={isSplitting}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
         >
           {isSplitting ? (
             <>

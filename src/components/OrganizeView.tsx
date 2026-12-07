@@ -176,20 +176,20 @@ export function OrganizeView({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
       {/* Top Action Toolbar */}
-      <div className="h-14 border-b border-zinc-800 bg-zinc-900/40 px-6 flex items-center justify-between gap-4">
+      <div className="h-13 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 flex items-center justify-between gap-4">
         {/* Left side actions */}
         <div className="flex items-center gap-2 flex-wrap">
           <button
             type="button"
             onClick={selectAll}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             {selectedIds.size === pages.length && pages.length > 0 ? (
-              <CheckSquare className="w-3.5 h-3.5 text-orange-400" />
+              <CheckSquare className="w-3.5 h-3.5 text-[var(--accent)]" />
             ) : (
-              <Square className="w-3.5 h-3.5" />
+              <Square className="w-3.5 h-3.5 text-[var(--text-muted)]" />
             )}
             <span>{selectedIds.size > 0 ? `${selectedIds.size} Seçildi` : 'Tümünü Seç'}</span>
           </button>
@@ -197,7 +197,7 @@ export function OrganizeView({
           <button
             type="button"
             onClick={selectOddPages}
-            className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/50 hover:bg-zinc-700/80 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="1, 3, 5 gibi tek sayfaları seçer"
           >
             Tekler
@@ -206,13 +206,13 @@ export function OrganizeView({
           <button
             type="button"
             onClick={selectEvenPages}
-            className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/50 hover:bg-zinc-700/80 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="2, 4, 6 gibi çift sayfaları seçer"
           >
             Çiftler
           </button>
 
-          <div className="w-px h-5 bg-zinc-800 mx-1" />
+          <div className="w-px h-5 bg-[var(--border-default)] mx-1" />
 
           {/* Rotation Controls */}
           <button
@@ -220,7 +220,7 @@ export function OrganizeView({
             onClick={() => rotateSelected(-90)}
             disabled={selectedIds.size === 0}
             title="Seçilileri 90° Sola Döndür"
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/60 hover:bg-zinc-700 text-zinc-300 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Sola</span>
@@ -231,7 +231,7 @@ export function OrganizeView({
             onClick={() => rotateSelected(90)}
             disabled={selectedIds.size === 0}
             title="Seçilileri 90° Sağa Döndür"
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/60 hover:bg-zinc-700 text-zinc-300 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             <RotateCw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Sağa</span>
@@ -242,7 +242,7 @@ export function OrganizeView({
             onClick={deleteSelected}
             disabled={selectedIds.size === 0}
             title="Seçili Sayfaları Sil"
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-900/40 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/30 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Sil</span>
@@ -250,16 +250,18 @@ export function OrganizeView({
         </div>
 
         {/* Right side controls: Zoom & Reset */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center bg-zinc-900 rounded-lg p-0.5 border border-zinc-800 text-xs">
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center bg-[var(--bg-subtle)] rounded-lg p-0.5 border border-[var(--border-default)] text-[11px]">
             {(['sm', 'md', 'lg'] as const).map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => setCardSize(s)}
                 className={cn(
-                  'px-2.5 py-1 rounded-md text-[11px] font-medium transition-all uppercase cursor-pointer',
-                  cardSize === s ? 'bg-zinc-800 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300'
+                  'px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors uppercase cursor-pointer',
+                  cardSize === s
+                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-default)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 )}
               >
                 {s}
@@ -271,7 +273,7 @@ export function OrganizeView({
             type="button"
             onClick={resetAll}
             title="Değişiklikleri Sıfırla"
-            className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] transition-colors cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
@@ -279,21 +281,23 @@ export function OrganizeView({
       </div>
 
       {/* Pages Grid Container */}
-      <div className="flex-1 overflow-y-auto p-8">
+      <div className="flex-1 overflow-y-auto p-6">
         {pages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center">
-            <Trash2 className="w-12 h-12 text-zinc-700 mb-3" />
-            <p className="text-zinc-400 font-medium mb-2">Tüm sayfalar silindi.</p>
+            <Trash2 className="w-10 h-10 text-[var(--text-muted)] mb-3" />
+            <p className="text-[13px] text-[var(--text-secondary)] font-medium mb-3">
+              Tüm sayfalar silindi.
+            </p>
             <button
               type="button"
               onClick={resetAll}
-              className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-medium cursor-pointer"
             >
               Orijinal Sayfaları Geri Getir
             </button>
           </div>
         ) : (
-          <div className="flex flex-wrap gap-5 justify-start content-start">
+          <div className="flex flex-wrap gap-4 justify-start content-start">
             {pages.map((page, idx) => (
               <PageCard
                 key={page.id}
@@ -314,26 +318,26 @@ export function OrganizeView({
         )}
       </div>
 
-      {/* Bottom Floating Export & Status Bar */}
-      <div className="border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md px-6 py-3 flex flex-wrap items-center justify-between gap-4 z-20">
+      {/* Bottom Export & Status Bar */}
+      <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex flex-wrap items-center justify-between gap-4 z-20">
         <div className="flex items-center gap-3">
-          <span className="text-xs text-zinc-400 font-medium">
-            Toplam <strong className="text-zinc-200">{pages.length}</strong> sayfa
+          <span className="text-[12px] text-[var(--text-secondary)]">
+            Toplam <strong className="text-[var(--text-primary)]">{pages.length}</strong> sayfa
           </span>
-          <div className="w-px h-4 bg-zinc-800" />
+          <div className="w-px h-4 bg-[var(--border-default)]" />
           <input
             type="text"
             value={exportName}
             onChange={(e) => setExportName(e.target.value)}
-            className="bg-zinc-900 border border-zinc-800 focus:border-orange-500 rounded-lg px-3 py-1.5 text-xs text-zinc-200 outline-none w-64 tracking-tight transition-colors"
+            className="bg-[var(--bg-subtle)] border border-[var(--border-default)] focus:border-[var(--accent)] rounded-lg px-3 py-1.5 text-[12px] text-[var(--text-primary)] outline-none w-64 transition-colors"
             placeholder="Dosya adı..."
           />
         </div>
 
         <div className="flex items-center gap-3">
           {savedFilePath && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-800/40 text-xs text-emerald-300">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[12px] text-emerald-500">
+              <CheckCircle2 className="w-3.5 h-3.5" />
               <button
                 type="button"
                 onClick={() => window.electronAPI?.openFile(savedFilePath)}
@@ -355,7 +359,7 @@ export function OrganizeView({
             type="button"
             onClick={handleSave}
             disabled={isExporting || pages.length === 0}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 active:scale-95 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
           >
             {isExporting ? (
               <>

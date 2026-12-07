@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, RotateCw, Trash2, Copy, Check, GripVertical } from 'lucide-react';
+import { RotateCcw, RotateCw, Trash2, Copy, Check } from 'lucide-react';
 import { PageItem } from '../lib/pdfCore';
 import { cn } from '../lib/utils';
 
@@ -43,10 +43,10 @@ export function PageCard({
       onDragOver={(e) => onDragOver(e, index)}
       onDrop={(e) => onDrop(e, index)}
       className={cn(
-        'group relative bg-zinc-900 border rounded-2xl p-2.5 flex flex-col justify-between transition-all duration-200 cursor-grab active:cursor-grabbing hover:shadow-xl hover:shadow-black/50',
+        'group relative bg-[var(--bg-surface)] border rounded-xl p-2.5 flex flex-col justify-between transition-colors duration-150 cursor-grab active:cursor-grabbing',
         isSelected
-          ? 'border-orange-500 ring-2 ring-orange-500/20 bg-zinc-900/90'
-          : 'border-zinc-800/80 hover:border-zinc-700'
+          ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]'
+          : 'border-[var(--border-default)] hover:border-[var(--border-strong)]'
       )}
     >
       {/* Top Header inside Card */}
@@ -58,37 +58,39 @@ export function PageCard({
               onToggleSelect(page.id);
             }}
             className={cn(
-              'w-5 h-5 rounded-md border flex items-center justify-center cursor-pointer transition-colors',
+              'w-5 h-5 rounded border flex items-center justify-center cursor-pointer transition-colors',
               isSelected
-                ? 'bg-orange-500 border-orange-500 text-white'
-                : 'border-zinc-700 bg-zinc-800/60 hover:border-zinc-500 text-transparent'
+                ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:border-[var(--text-secondary)] text-transparent'
             )}
           >
             <Check className="w-3.5 h-3.5 stroke-[3]" />
           </div>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/50">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border-default)]">
             {index + 1}
           </span>
         </div>
 
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onDuplicate(page.id);
             }}
             title="Sayfayı Çoğalt"
-            className="p-1 rounded-md bg-zinc-800/80 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-200 transition-colors"
+            className="p-1 rounded bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] transition-colors cursor-pointer"
           >
             <Copy className="w-3 h-3" />
           </button>
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onDelete(page.id);
             }}
             title="Sayfayı Sil"
-            className="p-1 rounded-md bg-zinc-800/80 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition-colors"
+            className="p-1 rounded bg-[var(--bg-subtle)] hover:bg-rose-500/15 text-[var(--text-secondary)] hover:text-rose-500 border border-[var(--border-default)] transition-colors cursor-pointer"
           >
             <Trash2 className="w-3 h-3" />
           </button>
@@ -98,52 +100,54 @@ export function PageCard({
       {/* Page Preview Thumbnail Area */}
       <div
         className={cn(
-          'relative flex-1 bg-zinc-950/60 rounded-xl overflow-hidden flex items-center justify-center p-2',
+          'relative flex-1 bg-[var(--bg-subtle)] rounded-lg overflow-hidden flex items-center justify-center p-2 border border-[var(--border-default)]',
           sizeClasses
         )}
       >
         <div
-          className="transition-transform duration-300 flex items-center justify-center"
+          className="transition-transform duration-200 flex items-center justify-center"
           style={{ transform: `rotate(${page.rotation}deg)` }}
         >
           <img
             src={page.thumbnailUrl}
             alt={`Sayfa ${index + 1}`}
-            className="max-w-full max-h-full object-contain rounded shadow-md pointer-events-none"
+            className="max-w-full max-h-full object-contain rounded shadow-sm pointer-events-none"
           />
         </div>
 
         {/* Hover Rotation Controls Overlay */}
-        <div className="absolute inset-x-2 bottom-2 py-1.5 px-3 rounded-xl bg-zinc-900/90 backdrop-blur-md border border-zinc-700/50 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-lg">
+        <div className="absolute inset-x-2 bottom-2 py-1 px-2.5 rounded-lg bg-[var(--bg-surface)]/95 border border-[var(--border-default)] flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onRotate(page.id, -90);
             }}
             title="90° Sola Döndür"
-            className="p-1 text-zinc-400 hover:text-orange-400 transition-colors"
+            className="p-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5" />
           </button>
-          <div className="w-px h-3 bg-zinc-700" />
+          <div className="w-px h-3.5 bg-[var(--border-default)]" />
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onRotate(page.id, 90);
             }}
             title="90° Sağa Döndür"
-            className="p-1 text-zinc-400 hover:text-orange-400 transition-colors"
+            className="p-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
-            <RotateCw className="w-4 h-4" />
+            <RotateCw className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
       {/* Footer Info */}
-      <div className="flex items-center justify-between text-[10px] text-zinc-500 mt-2 px-1">
+      <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] mt-2 px-0.5">
         <span>Orijinal: S.{page.originalIndex + 1}</span>
         {page.rotation !== 0 && (
-          <span className="text-orange-400 font-medium">{page.rotation}°</span>
+          <span className="text-[var(--accent)] font-medium">{page.rotation}°</span>
         )}
       </div>
     </div>

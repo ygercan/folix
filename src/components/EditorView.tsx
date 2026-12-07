@@ -639,7 +639,7 @@ export function EditorView({
   // Empty State: Upload PDF or Create Blank A4 Document
   if (!originalPdfBytes) {
     return (
-      <div className="flex-1 flex flex-col justify-center items-center p-8 gap-6 bg-zinc-950">
+      <div className="flex-1 flex flex-col justify-center items-center p-8 gap-5 bg-[var(--bg-app)]">
         <FileDropZone
           onFilesSelected={(files) => {
             if (files.length > 0) {
@@ -651,17 +651,17 @@ export function EditorView({
         />
 
         <div className="flex items-center gap-3">
-          <div className="h-px w-16 bg-zinc-800" />
-          <span className="text-xs text-zinc-500">veya sıfırdan başlayın</span>
-          <div className="h-px w-16 bg-zinc-800" />
+          <div className="h-px w-16 bg-[var(--border-default)]" />
+          <span className="text-[12px] text-[var(--text-muted)]">veya sıfırdan başlayın</span>
+          <div className="h-px w-16 bg-[var(--border-default)]" />
         </div>
 
         <button
           type="button"
           onClick={handleCreateBlankPdf}
-          className="flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold shadow-lg shadow-orange-600/20 transition-all cursor-pointer active:scale-95"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] text-[13px] font-medium transition-colors cursor-pointer"
         >
-          <FilePlus className="w-4 h-4" />
+          <FilePlus className="w-4 h-4 text-[var(--accent)]" />
           <span>Boş A4 Belge Oluştur</span>
         </button>
       </div>
@@ -700,7 +700,7 @@ export function EditorView({
   ];
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
       <input
         ref={imageInputRef}
         type="file"
@@ -710,7 +710,7 @@ export function EditorView({
       />
 
       {/* Primary Editor Toolbar */}
-      <div className="border-b border-zinc-800 bg-zinc-900/50 px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div className="border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 flex flex-wrap items-center justify-between gap-3">
         {/* Tool Selector */}
         <div className="flex items-center gap-1 flex-wrap">
           {toolButtons.map((tool) => {
@@ -730,10 +730,10 @@ export function EditorView({
                   setEditingTextId(null);
                 }}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer',
+                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer border',
                   isActive
-                    ? 'bg-orange-600 text-white shadow-sm shadow-orange-600/20'
-                    : 'bg-zinc-800/60 hover:bg-zinc-700 text-zinc-300'
+                    ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                    : 'bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] border-[var(--border-default)]'
                 )}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -750,7 +750,7 @@ export function EditorView({
             onClick={handleUndo}
             disabled={history.length === 0}
             title="Geri Al (Ctrl+Z)"
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-zinc-800/70 hover:bg-zinc-700 text-zinc-300 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Geri Al</span>
@@ -761,30 +761,30 @@ export function EditorView({
             onClick={handleDeleteSelected}
             disabled={!selectedId}
             title="Seçili Öğeyi Sil (Delete)"
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-900/40 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/30 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Sil</span>
           </button>
 
-          <div className="w-px h-5 bg-zinc-800 mx-0.5" />
+          <div className="w-px h-5 bg-[var(--border-default)] mx-0.5" />
 
-          <div className="flex items-center bg-zinc-900 rounded-lg border border-zinc-800 p-0.5">
+          <div className="flex items-center bg-[var(--bg-subtle)] rounded-lg border border-[var(--border-default)] p-0.5">
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}
-              className="p-1 text-zinc-400 hover:text-white cursor-pointer"
+              className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               title="Uzaklaştır"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-mono text-zinc-300 px-2">
+            <span className="text-[11px] font-mono text-[var(--text-primary)] px-2">
               {Math.round(zoom * 100)}%
             </span>
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(2.0, +(z + 0.15).toFixed(2)))}
-              className="p-1 text-zinc-400 hover:text-white cursor-pointer"
+              className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               title="Yakınlaştır"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -796,9 +796,9 @@ export function EditorView({
             onClick={handleAppendBlankPage}
             disabled={isAppendingPage}
             title="Sona Boş A4 Sayfa Ekle"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
           >
-            <FilePlus className="w-3.5 h-3.5 text-orange-400" />
+            <FilePlus className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>+ Boş Sayfa</span>
           </button>
         </div>
@@ -810,11 +810,11 @@ export function EditorView({
         selectedElement?.type === 'text' ||
         activeTool === 'draw' ||
         activeTool === 'highlight') && (
-        <div className="border-b border-zinc-800/80 bg-zinc-900/30 px-4 py-1.5 flex flex-wrap items-center gap-4 text-xs">
+        <div className="border-b border-[var(--border-default)] bg-[var(--bg-subtle)] px-4 py-1.5 flex flex-wrap items-center gap-4 text-[12px]">
           {(activeTool === 'text' || selectedElement?.type === 'text') && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-zinc-400">Boyut:</span>
+                <span className="text-[var(--text-secondary)]">Boyut:</span>
                 <select
                   value={activeTextSize}
                   onChange={(e) => {
@@ -822,7 +822,7 @@ export function EditorView({
                     setTextSize(sz);
                     updateSelectedTextProps({ fontSize: sz });
                   }}
-                  className="bg-zinc-900 border border-zinc-800 rounded-md px-2 py-0.5 text-zinc-200 outline-none"
+                  className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md px-2 py-0.5 text-[var(--text-primary)] outline-none"
                 >
                   {[9, 10, 12, 14, 16, 18, 22, 28, 36].map((sz) => (
                     <option key={sz} value={sz}>
@@ -842,8 +842,8 @@ export function EditorView({
                 className={cn(
                   'p-1 rounded-md border transition-colors cursor-pointer',
                   activeTextBold
-                    ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                    : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 )}
                 title="Kalın (Bold)"
               >
@@ -851,7 +851,7 @@ export function EditorView({
               </button>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-zinc-400">Renk:</span>
+                <span className="text-[var(--text-secondary)]">Renk:</span>
                 {TEXT_COLORS.map((c) => (
                   <button
                     key={c}
@@ -862,7 +862,9 @@ export function EditorView({
                     }}
                     className={cn(
                       'w-4 h-4 rounded-full border cursor-pointer',
-                      activeTextColor === c ? 'border-orange-400 scale-110' : 'border-zinc-700'
+                      activeTextColor === c
+                        ? 'border-[var(--accent)] scale-110 ring-1 ring-[var(--accent)]'
+                        : 'border-[var(--border-strong)]'
                     )}
                     style={{ backgroundColor: c }}
                   />
@@ -870,7 +872,7 @@ export function EditorView({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-zinc-400">Zemin:</span>
+                <span className="text-[var(--text-secondary)]">Zemin:</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -881,8 +883,8 @@ export function EditorView({
                   className={cn(
                     'px-2 py-0.5 rounded-md border text-[11px] cursor-pointer',
                     activeTextBg === '#ffffff'
-                      ? 'bg-zinc-100 text-zinc-900 border-zinc-300 font-semibold'
-                      : 'bg-zinc-900 text-zinc-400 border-zinc-800'
+                      ? 'bg-white text-zinc-900 border-zinc-400 font-semibold'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)]'
                   )}
                 >
                   {activeTextBg === '#ffffff' ? 'Beyaz Kapama' : 'Şeffaf'}
@@ -892,7 +894,7 @@ export function EditorView({
           )}
 
           {activeTool === 'edit-text' && (
-            <span className="text-orange-300 text-[11px]">
+            <span className="text-[var(--accent)] font-medium text-[12px]">
               {isLoadingBlocks
                 ? 'Sayfadaki metinler taranıyor...'
                 : `Mevcut metin kutularından birine tıklayın (${activeBlocks.length} blok bulundu).`}
@@ -902,7 +904,7 @@ export function EditorView({
           {activeTool === 'draw' && (
             <>
               <div className="flex items-center gap-1.5">
-                <span className="text-zinc-400">Kalem Rengi:</span>
+                <span className="text-[var(--text-secondary)]">Kalem Rengi:</span>
                 {DRAW_COLORS.map((c) => (
                   <button
                     key={c}
@@ -910,7 +912,9 @@ export function EditorView({
                     onClick={() => setDrawColor(c)}
                     className={cn(
                       'w-4 h-4 rounded-full border cursor-pointer',
-                      drawColor === c ? 'border-orange-400 scale-110' : 'border-zinc-700'
+                      drawColor === c
+                        ? 'border-[var(--accent)] scale-110 ring-1 ring-[var(--accent)]'
+                        : 'border-[var(--border-strong)]'
                     )}
                     style={{ backgroundColor: c }}
                   />
@@ -918,7 +922,7 @@ export function EditorView({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-zinc-400">Kalınlık:</span>
+                <span className="text-[var(--text-secondary)]">Kalınlık:</span>
                 {[1.5, 2.5, 4, 6].map((w) => (
                   <button
                     key={w}
@@ -927,8 +931,8 @@ export function EditorView({
                     className={cn(
                       'px-2 py-0.5 rounded-md border text-[11px] cursor-pointer',
                       drawWidth === w
-                        ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                        : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] font-medium'
+                        : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-secondary)]'
                     )}
                   >
                     {w}px
@@ -940,7 +944,7 @@ export function EditorView({
 
           {activeTool === 'highlight' && (
             <div className="flex items-center gap-2">
-              <span className="text-zinc-400">Vurgu / Kapatma Rengi:</span>
+              <span className="text-[var(--text-secondary)]">Vurgu / Kapatma Rengi:</span>
               {HIGHLIGHT_SWATCHES.map((sw) => (
                 <button
                   key={sw.color}
@@ -951,14 +955,14 @@ export function EditorView({
                     setHighlightOpacity(sw.opacity);
                   }}
                   className={cn(
-                    'flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] cursor-pointer',
+                    'flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] cursor-pointer',
                     highlightColor === sw.color
-                      ? 'border-orange-400 bg-zinc-800 text-white'
-                      : 'border-zinc-800 bg-zinc-900 text-zinc-400'
+                      ? 'border-[var(--accent)] bg-[var(--bg-surface)] text-[var(--text-primary)] font-medium'
+                      : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
                   )}
                 >
                   <span
-                    className="w-3 h-3 rounded-sm border border-zinc-600"
+                    className="w-3 h-3 rounded-xs border border-[var(--border-strong)]"
                     style={{ backgroundColor: sw.color }}
                   />
                   <span>{sw.label}</span>
@@ -972,7 +976,7 @@ export function EditorView({
       {/* Main Split Workspace: Page Strip + Canvas */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Page Strip */}
-        <aside className="w-40 border-r border-zinc-800 bg-zinc-900/30 overflow-y-auto p-3 space-y-2.5 shrink-0">
+        <aside className="w-36 border-r border-[var(--border-default)] bg-[var(--bg-subtle)] overflow-y-auto p-3 space-y-2 shrink-0">
           {initialPages.map((p, idx) => {
             const countOnPage = elements.filter((el) => el.pageIndex === idx).length;
             const isActive = idx === activePageIndex;
@@ -986,35 +990,37 @@ export function EditorView({
                   setEditingTextId(null);
                 }}
                 className={cn(
-                  'w-full p-2 rounded-xl border flex flex-col items-center gap-1.5 transition-all cursor-pointer relative',
+                  'w-full p-2 rounded-lg border flex flex-col items-center gap-1.5 transition-colors cursor-pointer relative',
                   isActive
-                    ? 'border-orange-500 bg-orange-500/10'
-                    : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
                 )}
               >
                 {countOnPage > 0 && (
-                  <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-orange-500 text-white text-[9px] font-bold">
+                  <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[var(--accent)] text-white text-[10px] font-bold">
                     {countOnPage}
                   </span>
                 )}
-                <div className="w-full aspect-[3/4] bg-zinc-950 rounded-lg overflow-hidden flex items-center justify-center">
+                <div className="w-full aspect-[3/4] bg-[var(--bg-app)] rounded overflow-hidden flex items-center justify-center">
                   <img
                     src={p.thumbnailUrl}
                     alt={`Sayfa ${idx + 1}`}
                     className="max-h-full object-contain pointer-events-none"
                   />
                 </div>
-                <span className="text-[11px] font-medium text-zinc-300">Sayfa {idx + 1}</span>
+                <span className="text-[11px] font-medium text-[var(--text-primary)]">
+                  Sayfa {idx + 1}
+                </span>
               </button>
             );
           })}
         </aside>
 
         {/* Interactive Canvas Viewport */}
-        <div className="flex-1 overflow-auto bg-zinc-950 p-8 flex justify-center items-start">
+        <div className="flex-1 overflow-auto bg-[var(--bg-app)] p-6 flex justify-center items-start">
           {isRenderingPage && !pageRender ? (
-            <div className="my-auto flex flex-col items-center gap-3 text-zinc-400 text-xs">
-              <div className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <div className="my-auto flex flex-col items-center gap-3 text-[var(--text-secondary)] text-[12px]">
+              <div className="w-7 h-7 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
               <span>Sayfa hazırlanıyor...</span>
             </div>
           ) : pageRender ? (
@@ -1033,7 +1039,7 @@ export function EditorView({
                     ? 'crosshair'
                     : 'default',
               }}
-              className="relative bg-white shadow-2xl shadow-black/60 select-none shrink-0 overflow-hidden"
+              className="relative bg-white shadow-lg ring-1 ring-black/15 select-none shrink-0 overflow-hidden"
             >
               {/* Rendered PDF Page Image */}
               <img
@@ -1066,7 +1072,7 @@ export function EditorView({
                         width: block.width * zoom,
                         height: block.height * zoom,
                       }}
-                      className="absolute border border-orange-400/50 bg-orange-400/10 hover:bg-orange-500/25 hover:border-orange-500 cursor-pointer transition-colors z-30"
+                      className="absolute border border-red-500/50 bg-red-500/10 hover:bg-red-500/20 hover:border-red-600 cursor-pointer transition-colors z-30"
                     />
                   ))}
 
@@ -1090,13 +1096,13 @@ export function EditorView({
                       className={cn(
                         'absolute',
                         activeTool === 'select' && 'cursor-move',
-                        isSelected && 'ring-2 ring-orange-500 ring-offset-1'
+                        isSelected && 'ring-2 ring-[var(--accent)] ring-offset-1'
                       )}
                     >
                       {isSelected && activeTool === 'select' && (
                         <div
                           onMouseDown={(e) => startElementDrag(e, el, 'resize')}
-                          className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-orange-500 border border-white rounded-xs cursor-nwse-resize"
+                          className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-[var(--accent)] border border-white rounded-xs cursor-nwse-resize"
                         />
                       )}
                     </div>
@@ -1117,7 +1123,7 @@ export function EditorView({
                       className={cn(
                         'absolute',
                         activeTool === 'select' && 'cursor-move',
-                        isSelected && 'outline-2 outline-orange-500'
+                        isSelected && 'outline-2 outline-[var(--accent)]'
                       )}
                     >
                       <img
@@ -1129,7 +1135,7 @@ export function EditorView({
                       {isSelected && activeTool === 'select' && (
                         <div
                           onMouseDown={(e) => startElementDrag(e, el, 'resize')}
-                          className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-orange-500 border border-white rounded-xs cursor-nwse-resize"
+                          className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-[var(--accent)] border border-white rounded-xs cursor-nwse-resize"
                         />
                       )}
                     </div>
@@ -1157,10 +1163,10 @@ export function EditorView({
                       className={cn(
                         'absolute group',
                         activeTool === 'select' && !isEditing && 'cursor-move',
-                        isSelected && 'outline-2 outline-orange-500',
+                        isSelected && 'outline-2 outline-[var(--accent)]',
                         !isSelected &&
                           activeTool === 'select' &&
-                          'hover:outline-1 hover:outline-dashed hover:outline-orange-400/70'
+                          'hover:outline-1 hover:outline-dashed hover:outline-red-500/70'
                       )}
                     >
                       {isEditing ? (
@@ -1197,7 +1203,7 @@ export function EditorView({
                       {isSelected && activeTool === 'select' && (
                         <div
                           onMouseDown={(e) => startElementDrag(e, el, 'resize')}
-                          className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-orange-500 border border-white rounded-xs cursor-nwse-resize"
+                          className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-[var(--accent)] border border-white rounded-xs cursor-nwse-resize"
                         />
                       )}
                     </div>
@@ -1239,7 +1245,7 @@ export function EditorView({
                     className={cn(
                       'absolute',
                       activeTool === 'select' && 'cursor-move',
-                      isSelected && 'outline-2 outline-dashed outline-orange-500'
+                      isSelected && 'outline-2 outline-dashed outline-[var(--accent)]'
                     )}
                   >
                     <svg className="w-full h-full overflow-visible pointer-events-none">
@@ -1282,7 +1288,7 @@ export function EditorView({
                     backgroundColor: highlightColor,
                     opacity: highlightOpacity,
                   }}
-                  className="absolute border border-orange-500/60 pointer-events-none z-40"
+                  className="absolute border border-[var(--accent)] pointer-events-none z-40"
                 />
               )}
             </div>
@@ -1291,30 +1297,30 @@ export function EditorView({
       </div>
 
       {/* Bottom Export Bar */}
-      <div className="border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md px-6 py-3 flex flex-wrap items-center justify-between gap-4 z-20">
+      <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex flex-wrap items-center justify-between gap-4 z-20">
         <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 text-xs text-zinc-400">
-            <FileText className="w-3.5 h-3.5 text-orange-400" />
+          <span className="flex items-center gap-1.5 text-[12px] text-[var(--text-secondary)]">
+            <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>
-              Sayfa <strong className="text-zinc-200">{activePageIndex + 1}</strong> /{' '}
-              {initialPages.length} • <strong className="text-zinc-200">{elements.length}</strong>{' '}
-              eklenen öğe
+              Sayfa <strong className="text-[var(--text-primary)]">{activePageIndex + 1}</strong> /{' '}
+              {initialPages.length} •{' '}
+              <strong className="text-[var(--text-primary)]">{elements.length}</strong> eklenen öğe
             </span>
           </span>
-          <div className="w-px h-4 bg-zinc-800" />
+          <div className="w-px h-4 bg-[var(--border-default)]" />
           <input
             type="text"
             value={exportName}
             onChange={(e) => setExportName(e.target.value)}
-            className="bg-zinc-900 border border-zinc-800 focus:border-orange-500 rounded-lg px-3 py-1.5 text-xs text-zinc-200 outline-none w-60 tracking-tight"
+            className="bg-[var(--bg-subtle)] border border-[var(--border-default)] focus:border-[var(--accent)] rounded-lg px-3 py-1.5 text-[12px] text-[var(--text-primary)] outline-none w-60"
             placeholder="Çıktı dosya adı..."
           />
         </div>
 
         <div className="flex items-center gap-3">
           {savedFilePath && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-800/40 text-xs text-emerald-300">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[12px] text-emerald-500">
+              <CheckCircle2 className="w-3.5 h-3.5" />
               <button
                 type="button"
                 onClick={() => window.electronAPI?.openFile(savedFilePath)}
@@ -1336,7 +1342,7 @@ export function EditorView({
             type="button"
             onClick={handleExport}
             disabled={isExporting}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 active:scale-95 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
           >
             {isExporting ? (
               <>

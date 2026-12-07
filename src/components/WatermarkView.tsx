@@ -76,35 +76,36 @@ export function WatermarkView({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-zinc-950">
-      <div className="h-14 border-b border-zinc-800 bg-zinc-900/40 px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs text-zinc-300 font-medium">
-          <Stamp className="w-4 h-4 text-orange-400" />
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--bg-app)]">
+      <div className="h-13 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-[13px] text-[var(--text-primary)] font-medium">
+          <Stamp className="w-4 h-4 text-[var(--accent)]" />
           <span>Filigran & Sayfa Numaralandırma Ayarları</span>
         </div>
-        <span className="text-xs text-zinc-400">
-          Toplam <strong>{initialPages.length}</strong> sayfaya uygulanacak
+        <span className="text-[12px] text-[var(--text-secondary)]">
+          Toplam <strong className="text-[var(--text-primary)]">{initialPages.length}</strong> sayfaya uygulanacak
         </span>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="flex-1 overflow-y-auto p-6 max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Left: Configuration Controls */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Preset Buttons */}
           <div>
-            <label className="text-xs font-semibold text-zinc-400 mb-2 block uppercase tracking-wider">
+            <label className="text-[12px] font-semibold text-[var(--text-secondary)] mb-2 block">
               Hazır Şablonlar
             </label>
             <div className="flex flex-wrap gap-2">
               {PRESETS.map((p) => (
                 <button
                   key={p}
+                  type="button"
                   onClick={() => setWatermarkText(p)}
                   className={cn(
-                    'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all',
+                    'px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-colors cursor-pointer',
                     watermarkText === p
-                      ? 'bg-orange-600/20 border-orange-500 text-orange-300'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                      ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                      : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
                   )}
                 >
                   {p}
@@ -115,27 +116,27 @@ export function WatermarkView({
 
           {/* Custom Text */}
           <div>
-            <label className="text-xs font-semibold text-zinc-400 mb-2 block uppercase tracking-wider">
+            <label className="text-[12px] font-semibold text-[var(--text-secondary)] mb-2 block">
               Filigran Metni
             </label>
-            <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 focus-within:border-orange-500">
-              <Type className="w-4 h-4 text-zinc-500" />
+            <div className="flex items-center gap-2 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg px-3 py-2 focus-within:border-[var(--accent)]">
+              <Type className="w-4 h-4 text-[var(--text-muted)]" />
               <input
                 type="text"
                 value={watermarkText}
                 onChange={(e) => setWatermarkText(e.target.value)}
                 placeholder="Örn: GİZLİ, TASLAK..."
-                className="bg-transparent text-xs text-zinc-200 outline-none w-full"
+                className="bg-transparent text-[13px] text-[var(--text-primary)] outline-none w-full"
               />
             </div>
           </div>
 
           {/* Sliders: Opacity & Size */}
-          <div className="space-y-4 bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4">
+          <div className="space-y-4 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-4">
             <div>
-              <div className="flex justify-between text-xs mb-1.5">
-                <span className="text-zinc-400">Saydamlık (Opacity)</span>
-                <span className="text-zinc-300 font-semibold">{Math.round(opacity * 100)}%</span>
+              <div className="flex justify-between text-[12px] mb-1.5">
+                <span className="text-[var(--text-secondary)]">Saydamlık (Opacity)</span>
+                <span className="text-[var(--text-primary)] font-semibold">{Math.round(opacity * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -144,14 +145,14 @@ export function WatermarkView({
                 step="0.05"
                 value={opacity}
                 onChange={(e) => setOpacity(parseFloat(e.target.value))}
-                className="w-full accent-orange-500"
+                className="w-full accent-[var(--accent)]"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs mb-1.5">
-                <span className="text-zinc-400">Yazı Boyutu</span>
-                <span className="text-zinc-300 font-semibold">{size} pt</span>
+              <div className="flex justify-between text-[12px] mb-1.5">
+                <span className="text-[var(--text-secondary)]">Yazı Boyutu</span>
+                <span className="text-[var(--text-primary)] font-semibold">{size} pt</span>
               </div>
               <input
                 type="range"
@@ -160,26 +161,27 @@ export function WatermarkView({
                 step="4"
                 value={size}
                 onChange={(e) => setSize(parseInt(e.target.value))}
-                className="w-full accent-orange-500"
+                className="w-full accent-[var(--accent)]"
               />
             </div>
           </div>
 
           {/* Color & Direction */}
-          <div className="flex items-center justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4">
+          <div className="flex items-center justify-between bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-4">
             <div>
-              <label className="text-xs text-zinc-400 block mb-2">Renk</label>
+              <label className="text-[12px] text-[var(--text-secondary)] block mb-2">Renk</label>
               <div className="flex gap-2">
                 {(['red', 'gray', 'orange', 'blue'] as const).map((c) => (
                   <button
                     key={c}
+                    type="button"
                     onClick={() => setColorPreset(c)}
                     className={cn(
-                      'w-6 h-6 rounded-full border-2 transition-transform',
-                      colorPreset === c ? 'scale-110 border-white' : 'border-transparent',
+                      'w-6 h-6 rounded-full border-2 transition-transform cursor-pointer',
+                      colorPreset === c ? 'scale-110 border-[var(--text-primary)]' : 'border-transparent',
                       c === 'red' && 'bg-red-500',
                       c === 'gray' && 'bg-zinc-400',
-                      c === 'orange' && 'bg-orange-500',
+                      c === 'orange' && 'bg-amber-500',
                       c === 'blue' && 'bg-blue-500'
                     )}
                   />
@@ -193,39 +195,43 @@ export function WatermarkView({
                 id="diagonal-check"
                 checked={diagonal}
                 onChange={(e) => setDiagonal(e.target.checked)}
-                className="w-4 h-4 accent-orange-500 rounded cursor-pointer"
+                className="w-4 h-4 accent-[var(--accent)] rounded cursor-pointer"
               />
-              <label htmlFor="diagonal-check" className="text-xs text-zinc-300 cursor-pointer">
+              <label htmlFor="diagonal-check" className="text-[12px] text-[var(--text-primary)] cursor-pointer">
                 45° Çapraz Yerleşim
               </label>
             </div>
           </div>
 
           {/* Page Numbers Toggle */}
-          <div className="flex items-center justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4">
+          <div className="flex items-center justify-between bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <Hash className="w-4 h-4 text-orange-400" />
+              <Hash className="w-4 h-4 text-[var(--accent)]" />
               <div>
-                <h4 className="text-xs font-semibold text-zinc-200">Sayfa Numaraları Ekle</h4>
-                <p className="text-[11px] text-zinc-500">Altbilgiye "Sayfa X / N" formatında yazar</p>
+                <h4 className="text-[13px] font-semibold text-[var(--text-primary)]">
+                  Sayfa Numaraları Ekle
+                </h4>
+                <p className="text-[12px] text-[var(--text-secondary)]">
+                  Altbilgiye "Sayfa X / N" formatında yazar
+                </p>
               </div>
             </div>
             <input
               type="checkbox"
               checked={includePageNumbers}
               onChange={(e) => setIncludePageNumbers(e.target.checked)}
-              className="w-4 h-4 accent-orange-500 rounded cursor-pointer"
+              className="w-4 h-4 accent-[var(--accent)] rounded cursor-pointer"
             />
           </div>
         </div>
 
         {/* Right: Live Visual Preview Card */}
-        <div className="flex flex-col items-center justify-center p-6 bg-zinc-900/40 border border-zinc-800 rounded-3xl">
-          <span className="text-xs text-zinc-500 mb-4 font-medium uppercase tracking-wider">
+        <div className="flex flex-col items-center justify-center p-6 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl">
+          <span className="text-[12px] text-[var(--text-secondary)] mb-4 font-medium">
             Canlı Önizleme
           </span>
 
-          <div className="relative w-64 aspect-[3/4] bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col justify-between p-4 border border-zinc-200">
+          <div className="relative w-64 aspect-[3/4] bg-white rounded-lg shadow-lg overflow-hidden flex flex-col justify-between p-4 border border-zinc-300">
             {/* Mock text lines */}
             <div className="space-y-2 opacity-20 pointer-events-none">
               <div className="h-3 bg-zinc-800 rounded w-3/4" />
@@ -270,15 +276,16 @@ export function WatermarkView({
       </div>
 
       {/* Bottom Export Bar */}
-      <div className="border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md px-6 py-3 flex items-center justify-between">
-        <div className="text-xs text-zinc-400">
+      <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3 flex items-center justify-between">
+        <div className="text-[12px] text-[var(--text-secondary)]">
           Tüm sayfalara ortalanmış olarak uygulanır
         </div>
 
         <button
+          type="button"
           onClick={handleApply}
           disabled={isProcessing}
-          className="flex items-center gap-2 px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-medium text-xs shadow-lg shadow-orange-600/20 disabled:opacity-50 transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[13px] disabled:opacity-50 transition-colors cursor-pointer"
         >
           {isProcessing ? (
             <>

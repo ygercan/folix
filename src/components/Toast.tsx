@@ -68,40 +68,42 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {/* Toast Notification Container */}
       <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((toast) => {
-          let bgClass = 'bg-zinc-900 border-zinc-700 text-zinc-100 shadow-zinc-950/50';
-          let icon = <Info className="w-5 h-5 text-blue-400 shrink-0" />;
+          let accentBorder = 'border-[var(--border-default)]';
+          let icon = <Info className="w-4 h-4 text-blue-500 shrink-0" />;
 
           if (toast.type === 'success') {
-            bgClass = 'bg-emerald-950/95 border-emerald-700/60 text-emerald-100 shadow-emerald-950/50';
-            icon = <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />;
+            accentBorder = 'border-emerald-500/40';
+            icon = <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />;
           } else if (toast.type === 'error') {
-            bgClass = 'bg-rose-950/95 border-rose-700/60 text-rose-100 shadow-rose-950/50';
-            icon = <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />;
+            accentBorder = 'border-rose-500/40';
+            icon = <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />;
           } else if (toast.type === 'warning') {
-            bgClass = 'bg-amber-950/95 border-amber-700/60 text-amber-100 shadow-amber-950/50';
-            icon = <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />;
+            accentBorder = 'border-amber-500/40';
+            icon = <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />;
           } else {
-            bgClass = 'bg-zinc-900/95 border-zinc-700/60 text-zinc-100 shadow-zinc-950/50';
-            icon = <Info className="w-5 h-5 text-blue-400 shrink-0" />;
+            accentBorder = 'border-[var(--border-strong)]';
+            icon = <Info className="w-4 h-4 text-blue-500 shrink-0" />;
           }
 
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-xl backdrop-blur-md transition-all duration-300 ${bgClass}`}
+              className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-lg bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all duration-200 ${accentBorder}`}
               role="alert"
             >
               <div className="mt-0.5">{icon}</div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold tracking-tight">{toast.title}</p>
+                <p className="text-[13px] font-semibold">{toast.title}</p>
                 {toast.message && (
-                  <p className="text-xs mt-0.5 opacity-90 break-words leading-relaxed">{toast.message}</p>
+                  <p className="text-[12px] text-[var(--text-secondary)] mt-0.5 break-words leading-relaxed">
+                    {toast.message}
+                  </p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="shrink-0 p-1 rounded-lg opacity-60 hover:opacity-100 hover:bg-white/10 transition-colors cursor-pointer"
+                className="shrink-0 p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
                 aria-label="Kapat"
               >
                 <X className="w-4 h-4" />
