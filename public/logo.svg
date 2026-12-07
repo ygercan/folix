@@ -1,8 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <rect width="48" height="48" rx="12" fill="#09090b"/>
-  <rect x="1" y="1" width="46" height="46" rx="11" stroke="#27272a" stroke-width="2"/>
-  <path d="M14 10H28L36 18V38H14V10Z" fill="#18181b" stroke="#f97316" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M28 10V18H36" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="24" cy="27" r="4" fill="#f97316"/>
-  <path d="M20 34H28" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Layer 1: Bottom stem crimson gradient -->
+    <linearGradient id="markStemGrad" x1="35%" y1="0%" x2="65%" y2="100%">
+      <stop offset="0%" stop-color="#8a0007"/>
+      <stop offset="45%" stop-color="#c40812"/>
+      <stop offset="100%" stop-color="#df0c15"/>
+    </linearGradient>
+
+    <!-- Layer 2: Middle folded ribbon (deep fold crease -> bright coral-red highlight -> scarlet) -->
+    <linearGradient id="markRibbonGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#7a0006"/>
+      <stop offset="28%" stop-color="#b80710"/>
+      <stop offset="65%" stop-color="#ef1820"/>
+      <stop offset="100%" stop-color="#ff3b30"/>
+    </linearGradient>
+
+    <!-- Highlight gleam across the folded curve -->
+    <linearGradient id="markRibbonSheen" x1="15%" y1="15%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#5e0004" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#ff8a80" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ff2424" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Layer 3: Top sweeping wing gradient -->
+    <linearGradient id="markTopWingGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ff2222"/>
+      <stop offset="55%" stop-color="#eb0f18"/>
+      <stop offset="100%" stop-color="#dc0a14"/>
+    </linearGradient>
+
+    <!-- Subtle shadow between fold layers -->
+    <filter id="markFoldShadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#450003" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Layer 1: Bottom Stem -->
+  <path d="M 132,272
+           L 228,272
+           L 228,372
+           Q 228,396 204,396
+           L 156,396
+           Q 132,396 132,372 Z"
+        fill="url(#markStemGrad)"/>
+
+  <!-- Layer 2: Middle Folded Ribbon (overlaps behind top wing to avoid any seam gap) -->
+  <g filter="url(#markFoldShadow)">
+    <path d="M 132,340
+             L 132,240
+             C 132,210 175,196 268,196
+             L 322,196
+             C 356,210 374,242 374,274
+             Q 374,294 352,294
+             L 228,294
+             C 180,294 148,316 132,340 Z"
+          fill="url(#markRibbonGrad)"/>
+    <path d="M 132,340
+             L 132,240
+             C 132,210 175,196 268,196
+             L 322,196
+             C 356,210 374,242 374,274
+             Q 374,294 352,294
+             L 228,294
+             C 180,294 148,316 132,340 Z"
+          fill="url(#markRibbonSheen)"/>
+  </g>
+
+  <!-- Layer 3: Top Sweeping Wing -->
+  <path d="M 132,340
+           L 132,224
+           C 132,150 176,116 248,116
+           L 372,116
+           Q 384,116 384,128
+           C 384,174 348,206 286,206
+           L 246,206
+           C 182,206 144,250 132,340 Z"
+        fill="url(#markTopWingGrad)"/>
 </svg>

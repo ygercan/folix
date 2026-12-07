@@ -50,7 +50,7 @@ export const PasswordAlertModal: React.FC<PasswordAlertModalProps> = ({
           <div className="flex items-start gap-2 text-xs text-zinc-400">
             <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <span>
-              PDF Master %100 yerel ve gizlilik odaklı çalıştığından, güvenliğiniz gereği şifreli belgelerin parolasını otomatik olarak kırmaz veya harici sunuculara iletmez.
+              Folix %100 yerel ve gizlilik odaklı çalıştığından, güvenliğiniz gereği şifreli belgelerin parolasını otomatik olarak kırmaz veya harici sunuculara iletmez.
             </span>
           </div>
           <p className="text-xs text-zinc-300 pt-1">

@@ -150,7 +150,7 @@ export function OrganizeView({
 
     try {
       const modifiedBytes = await exportModifiedPdf(originalPdfBytes, pages);
-      const trimmed = exportName.trim() || 'PDF_Master_Cikti';
+      const trimmed = exportName.trim() || 'Folix_Cikti';
       const finalName = trimmed.toLowerCase().endsWith('.pdf') ? trimmed : `${trimmed}.pdf`;
 
       if (window.electronAPI?.isElectron) {

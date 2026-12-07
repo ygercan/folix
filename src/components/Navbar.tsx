@@ -1,4 +1,4 @@
-import { ShieldCheck, FileText, RefreshCw, Info } from 'lucide-react';
+import { ShieldCheck, RefreshCw, Info } from 'lucide-react';
 
 interface NavbarProps {
   currentFileName?: string;
@@ -10,11 +10,9 @@ export function Navbar({ currentFileName, onReset, onOpenAbout }: NavbarProps) {
   return (
     <header className="h-14 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md px-6 flex items-center justify-between z-30 select-none">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
-          <FileText className="w-4 h-4 text-white" />
-        </div>
+        <img src="./logo.svg" alt="Folix" className="w-8 h-8 object-contain" />
         <div className="flex items-baseline gap-2">
-          <span className="font-semibold text-base tracking-tight text-white">PDF Master</span>
+          <span className="font-semibold text-base tracking-tight text-white">Folix</span>
           <span className="text-xs px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 font-medium border border-orange-500/20">
             v{__APP_VERSION__}
           </span>

@@ -16,7 +16,8 @@ function createWindow() {
     height: 880,
     minWidth: 1080,
     minHeight: 700,
-    title: 'PDF Master',
+    title: 'Folix',
+    icon: path.join(__dirname, '../dist/icon.png'),
     backgroundColor: '#09090b',
     autoHideMenuBar: true,
     show: false,
@@ -93,7 +94,7 @@ ipcMain.handle('dialog:openFiles', async (_, options: { filters?: { name: string
 ipcMain.handle('dialog:savePdf', async (_, { defaultName, data }: { defaultName: string; data: Uint8Array | number[] }) => {
   if (!mainWindow) return null;
   const result = await dialog.showSaveDialog(mainWindow, {
-    defaultPath: defaultName || 'PDF_Master_Cikti.pdf',
+    defaultPath: defaultName || 'Folix_Cikti.pdf',
     filters: [{ name: 'PDF Dosyaları', extensions: ['pdf'] }],
   });
 

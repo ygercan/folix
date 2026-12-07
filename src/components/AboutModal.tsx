@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, FileText, ShieldCheck, Mail, Code2, Calendar, User, Layers } from 'lucide-react';
+import { X, ShieldCheck, Mail, Code2, Calendar, User, Layers } from 'lucide-react';
 
 interface AboutModalProps {
   isOpen: boolean;
@@ -45,12 +45,10 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
         {/* Header */}
         <div className="p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/40">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
-              <FileText className="w-5 h-5 text-white" />
-            </div>
+            <img src="./logo.svg" alt="Folix" className="w-10 h-10 object-contain" />
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-semibold text-white">PDF Master</h2>
+                <h2 className="text-base font-semibold text-white">Folix</h2>
                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 font-medium border border-orange-500/30">
                   v{__APP_VERSION__}
                 </span>

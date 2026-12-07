@@ -1,7 +1,7 @@
 {
-  "name": "pdf-master",
-  "version": "1.0.0",
-  "description": "Gizlilik odaklı, hızlı ve modern Windows PDF araç seti",
+  "name": "folix",
+  "version": "1.1.0",
+  "description": "Folix — Gizlilik odaklı, %100 çevrimdışı Windows PDF stüdyosu",
   "author": {
     "name": "Yusuf Gökhan Ercan / Gemini",
     "email": "ygercan@gmail.com",
@@ -48,8 +48,8 @@
     "wait-on": "^8.0.2"
   },
   "build": {
-    "appId": "com.gokhan.pdfmaster",
-    "productName": "PDF Master",
+    "appId": "com.ygercan.folix",
+    "productName": "Folix",
     "copyright": "Copyright © 2026 Yusuf Gökhan Ercan",
     "directories": {
       "output": "release"
@@ -59,6 +59,7 @@
       "dist-electron/**/*"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         "portable",
         "nsis"
@@ -69,10 +70,10 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "PDF Master"
+      "shortcutName": "Folix"
     },
     "portable": {
-      "artifactName": "PDF-Master-Portable-${version}.exe"
+      "artifactName": "Folix-Portable-${version}.exe"
     }
   }
 }
